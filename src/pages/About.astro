@@ -1,20 +1,115 @@
 ---
+import { Image } from "astro:assets";
 import CommonLayout from "../layouts/CommonLayout.astro";
-import H1 from "../components/H1.astro";
-import H2 from "../components/H2.astro";
-import H3 from "../components/H3.astro";
+import ArticleTitle from "../components/ArticleTitle.astro";
+import aboutKudomu from "../img/about-kudomu.png";
+import eyeDog from "../img/eye-dog.png";
+import kuchiNingen from "../img/kuchi.png";
+
 const about = "About";
 ---
 
 <CommonLayout siteType="website" page={about}>
   <main>
-    <H1 text={about} />
-    <H2 text="おはようございます" />
-    <H3 text="やり方" />
+    <article>
+      <ArticleTitle text={about} />
+      <section>
+        <h1>空読無 白眼について</h1>
+        <div class="about-kudomu-container">
+          <Image src={aboutKudomu} alt="空読無 白眼の画像" />
+          <div class="about-kudomu-detail">
+            <p>
+              後述する2体のマスコットキャラクター「おめめいぬ」と「口人間」をプロデュースする傍ら、DTM・グラフィック・映像制作・Web制作をついでに行っている。DJ
+              Eyeはテクノをつくるときの副名義。各種SNSリンクはフッター見てね。
+            </p>
+            <h2>使用ソフトとか得意分野とか</h2>
+            <div class="list-skills">
+              <p>DTM</p>
+              <p>Ableton Live, Electronic Music, Experimental</p>
+              <p>グラフィック</p>
+              <p>Affinity 3, CLIP STUDIO PAINT, Figma, Pen Illust, Collage</p>
+              <p>映像制作</p>
+              <p>AviUtl2, #BMP</p>
+              <p>Web制作</p>
+              <p>Visual Studio Code, Astro, Claude Code</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h1>おめめいぬについて</h1>
+        <div class="about-character">
+          <Image class="img-eye-dog" src={eyeDog} alt="おめめいぬの画像" />
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque
+            ipsam veritatis consequuntur voluptates beatae eum quibusdam fugit
+            laboriosam, eveniet explicabo eaque vero odio a enim facilis fuga
+            iusto officia amet vel iste autem culpa quo! Neque nam quos,
+            corporis saepe sint harum inventore suscipit ad dicta qui voluptates
+            repellat sunt ducimus autem dolorem modi nobis odio cumque magni
+            nulla nihil similique nostrum? Soluta iusto tempore ex, perspiciatis
+            necessitatibus officia asperiores qui rerum sint tenetur assumenda
+            quasi maxime reiciendis, debitis voluptate minima numquam dolor quae
+            velit officiis! Quo iusto molestias suscipit cum velit soluta nobis,
+            recusandae, dolorum dicta eligendi autem similique excepturi! Optio
+            esse maiores sint eveniet dolores id omnis, eos dicta voluptate!
+          </p>
+        </div>
+      </section>
+      <section>
+        <h1>口人間について</h1>
+        <div class="about-character">
+          <Image
+            class="img-kuchi-ningen"
+            src={kuchiNingen}
+            alt="口人間の画像"
+          />
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque
+            ipsam veritatis consequuntur voluptates beatae eum quibusdam fugit
+            laboriosam, eveniet explicabo eaque vero odio a enim facilis fuga
+            iusto officia amet vel iste autem culpa quo! Neque nam quos,
+            corporis saepe sint harum inventore suscipit ad dicta qui voluptates
+            repellat sunt ducimus autem dolorem modi nobis odio cumque magni
+            nulla nihil similique nostrum? Soluta iusto tempore ex, perspiciatis
+            necessitatibus officia asperiores qui rerum sint tenetur assumenda
+            quasi maxime reiciendis, debitis voluptate minima numquam dolor quae
+            velit officiis! Quo iusto molestias suscipit cum velit soluta nobis,
+            recusandae, dolorum dicta eligendi autem similique excepturi! Optio
+            esse maiores sint eveniet dolores id omnis, eos dicta voluptate!
+          </p>
+        </div>
+      </section>
+    </article>
   </main>
   <style>
-    main {
-      min-height: 100vh;
+    .about-kudomu-container {
+      display: flex;
+      gap: 2rem;
+    }
+    .list-skills {
+      display: grid;
+      grid-template-columns: 12.8rem 1fr;
+      p {
+        margin: 0.5rem 0;
+      }
+      p:nth-child(odd) {
+        font-weight: bold;
+      }
+    }
+    .about-character img {
+      margin-bottom: 0.2rem;
+      margin-inline: 1rem;
+    }
+    .img-eye-dog {
+      width: min(100%, 53.5rem);
+      height: auto;
+      float: right;
+    }
+    .img-kuchi-ningen {
+      width: min(100%, 55rem);
+      height: auto;
+      float: left;
     }
   </style>
 </CommonLayout>

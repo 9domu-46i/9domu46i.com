@@ -1,11 +1,13 @@
 ---
 import "kiso.css";
-import { Font } from "astro:assets";
+import { Font, getImage } from "astro:assets";
 import { SEO } from "astro-seo";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-// TODO:satori使って動的にしたいね
+// TODO:↓satori使って動的にしたいね
 import summmary from "../img/fv.png";
+import h1BottomMetadata from "../img/h1-bottom.svg";
+import h2BeforeMetadata from "../img/h2-before.svg";
 
 interface Props {
   siteType: string;
@@ -14,6 +16,9 @@ interface Props {
 
 const { siteType, page } = Astro.props;
 const isIndex = page == "Index";
+const siteName = "空読無白眼資料館";
+const h1Bottom = await getImage({ src: h1BottomMetadata, format: "svg" });
+const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
 ---
 
 <!doctype html>
@@ -24,11 +29,13 @@ const isIndex = page == "Index";
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     <SEO
-      title={`空読無白眼資料館${isIndex ? "" : ` | ${page}`}`}
+      title={isIndex ? undefined : page}
+      titleDefault={siteName}
+      titleTemplate={`${siteName} | %s`}
       description="公式サイトです。"
       openGraph={{
         basic: {
-          title: "空読無白眼資料館",
+          title: siteName,
           type: siteType,
           image: summmary.src,
           url: "https://9domu46i.com",
@@ -49,13 +56,21 @@ const isIndex = page == "Index";
     {isIndex ? "" : <Header currentPage={page} />}
     <slot />
     <Footer />
-  </body><style is:global>
+  </body><style
+    is:global
+    define:vars={{
+      h1Bottom: `url(${h1Bottom.src})`,
+      h2Before: `url(${h2Before.src})`,
+    }}
+  >
     :root {
       --font-size-p: 1.6rem;
-      --font-size-h1: 4rem;
-      --font-size-h2: 2.4rem;
-      --font-size-h3: 2rem;
+      --font-size-article-title: 4rem;
+      --font-size-h1: 2.4rem;
+      --font-size-h2: 2rem;
       --font-size-sm: 1.2rem;
+      --width-article: 81.2rem;
+      --width-works: 136.6rem;
       --color-black: #0c0c0c;
       --color-white: #fcfaf2;
       --color-gray-light: #d9d9d9;
@@ -77,8 +92,49 @@ const isIndex = page == "Index";
       word-break: normal;
       background-color: var(--color-white);
     }
+    main {
+      min-height: 100vh;
+      margin-top: 12rem;
+      margin-bottom: 5.5rem;
+    }
+    article {
+      width: min(100%, var(--width-article));
+      margin-inline: auto;
+      section {
+        margin: 1.4rem 0;
+      }
+    }
     h1 {
       font-weight: bold;
+      font-size: var(--font-size-h1);
+      width: min(100%, 136.6rem);
+      padding: 1.4rem 0;
+      margin: 1.4rem 0;
+      position: relative;
+      line-height: normal;
+    }
+    h1::before {
+      display: block;
+      content: "";
+      background-image: var(--h1Bottom);
+      background-repeat: no-repeat;
+      background-size: cover;
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 0.6rem;
+    }
+    h2 {
+      font-size: var(--font-size-h2);
+      font-weight: bold;
+      line-height: normal;
+      margin: 1.4rem 0;
+    }
+    h2::before {
+      content: var(--h2Before);
+      display: inline-block;
+      width: 1.6rem;
+      margin-right: 0.3rem;
     }
   </style>
 </html>

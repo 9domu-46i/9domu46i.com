@@ -1,0 +1,25 @@
+---
+import { getImage } from "astro:assets";
+import articleTitleImgMetadata from "../img/article-title.png";
+const articleTitleImg = await getImage({
+  src: articleTitleImgMetadata,
+  format: "webp",
+});
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<div class="article-title">{text}</div>
+<style define:vars={{ articleImage: `url(${articleTitleImg.src})` }}>
+  .article-title {
+    width: min(100%, 81.2rem);
+    padding: 1rem 1.4rem;
+    background-image: var(--articleImage);
+    color: var(--color-white);
+    font-size: var(--font-size-article-title);
+    font-weight: bold;
+  }
+</style>
