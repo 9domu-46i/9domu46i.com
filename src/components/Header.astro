@@ -1,0 +1,42 @@
+---
+import logo from "../img/header_logo.svg";
+interface Props {
+  currentPage: string;
+}
+
+const { currentPage } = Astro.props;
+const pages = ["Index", "About", "Products", "Works", "Blog"];
+---
+
+<header>
+  <img src={logo.src} alt="空読無白眼資料館" />
+  <nav>
+    {
+      pages.map((pagesItem) => (
+        <a
+          href={pagesItem == "Index" ? "/" : `/${pagesItem}`}
+          class={currentPage == pagesItem ? "header-selected" : ""}
+        >
+          {pagesItem}
+        </a>
+      ))
+    }
+  </nav>
+</header>
+<style>
+  header {
+    position: fixed;
+    top: 0;
+    padding: 1.8rem 4.6rem;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    nav {
+      font-size: var(--font-size-h2);
+      height: min-content;
+      display: flex;
+      gap: 5.5rem;
+    }
+  }
+</style>

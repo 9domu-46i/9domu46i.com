@@ -1,0 +1,27 @@
+---
+import { getImage } from "astro:assets";
+import h3BeforeMetadata from "../img/h3_before.svg";
+const h3Before = await getImage({ src: h3BeforeMetadata, format: "svg" });
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<h3>{text}</h3>
+<style define:vars={{ h3Before: `url(${h3Before.src})` }}>
+  h3 {
+    font-size: var(--font-size-h3);
+    font-weight: bold;
+    line-height: normal;
+    margin: 1.4rem 0;
+  }
+  h3::before {
+    content: var(--h3Before);
+    display: inline-block;
+    width: 1.6rem;
+    margin-right: 0.3rem;
+  }
+</style>

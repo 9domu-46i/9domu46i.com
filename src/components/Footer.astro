@@ -1,0 +1,61 @@
+---
+import logo from "../img/logo.svg";
+---
+
+<footer>
+  <div class="footer-content">
+    <img src={logo.src} />
+    <p class="footer-site-name">空読無白眼資料館</p>
+    <div class="sns-container">
+      <a href="https://x.com/9domu_46i">X</a>
+      <a href="https://www.youtube.com/@9domu_46i">YouTube</a>
+      <a href="https://gantaigakkai.bandcamp.com/">Bandcamp</a>
+      <a href="https://www.instagram.com/9domu46i/">Instagram</a>
+    </div>
+  </div>
+  <p class="footer-copyright" translate="no">© 2026 空読無 白眼</p>
+</footer>
+<style>
+  footer {
+    width: 100%;
+    background-color: var(--color-black);
+    padding: 5rem;
+    color: var(--color-white);
+  }
+  .footer-content {
+    width: 20rem;
+    text-align: center;
+    margin-inline: auto;
+    img {
+      width: stretch;
+    }
+    .footer-site-name {
+      font-weight: bold;
+      font-size: var(--font-size-h2);
+      margin-bottom: 2rem;
+    }
+    .sns-container {
+      display: grid;
+      grid-template-columns: 9.5rem 9.5rem;
+      gap: 1rem;
+      a {
+        font-size: var(--font-size-sm);
+        padding: 0.4rem 0;
+        border: solid 1px var(--color-white);
+        border-radius: 0.2rem;
+        transition: all 0.3s ease;
+        background-color: var(--color-black);
+      }
+      @media (any-hover: hover) {
+        a:hover {
+          color: var(--color-black);
+          background-color: var(--color-white);
+        }
+      }
+    }
+  }
+  .footer-copyright {
+    font-size: var(--font-size-sm);
+    text-align: right;
+  }
+</style>

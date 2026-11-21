@@ -1,0 +1,20 @@
+---
+import CommonLayout from "../layouts/CommonLayout.astro";
+import H1 from "../components/H1.astro";
+import H2 from "../components/H2.astro";
+import H3 from "../components/H3.astro";
+const about = "About";
+---
+
+<CommonLayout siteType="website" page={about}>
+  <main>
+    <H1 text={about} />
+    <H2 text="おはようございます" />
+    <H3 text="やり方" />
+  </main>
+  <style>
+    main {
+      min-height: 100vh;
+    }
+  </style>
+</CommonLayout>

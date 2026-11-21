@@ -1,0 +1,35 @@
+---
+import { getImage } from "astro:assets";
+import h2BottomMetadata from "../img/h2_bottom.svg";
+const h2Bottom = await getImage({ src: h2BottomMetadata, format: "svg" });
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<h2>{text}</h2>
+<style define:vars={{ h2Bottom: `url(${h2Bottom.src})` }}>
+  h2 {
+    font-weight: bold;
+    font-size: var(--font-size-h2);
+    width: min(100%, 136.6rem);
+    padding: 1.4rem 0;
+    margin: 1.4rem 0;
+    position: relative;
+    line-height: normal;
+  }
+  h2::before {
+    display: block;
+    content: "";
+    background-image: var(--h2Bottom);
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 0.6rem;
+  }
+</style>
