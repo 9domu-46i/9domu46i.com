@@ -2,29 +2,109 @@
 import CommonLayout from "../layouts/CommonLayout.astro";
 import ArticleTitle from "../components/ArticleTitle.astro";
 import BmsItem, { type Bms } from "../components/BmsItem.astro";
+import OtherItem, { type Other } from "../components/OtherItem.astro";
 import config from "../config/config.yml";
 
 const products = "Products";
-const allBms = (config as { originalBms: Bms[] }).originalBms.toReversed();
-// id が dombga〜 のものは BGA差分として別セクションに分ける
-const isBga = (bms: Bms) => bms.id.startsWith("dombga");
-const originalBms = allBms.filter((bms) => !isBga(bms));
-const bgaBms = allBms.filter(isBga);
+const originalBms = (
+  config as { originalBms: Bms[] }
+).originalBms.toReversed();
+const bgaBms = (config as { bgaSabun: Bms[] }).bgaSabun.toReversed();
+
+interface ChartSabun {
+  title: string;
+  /** 差分元の本体 */
+  source: { name: string; url?: string };
+  /** comment の前に表示するリンク（イベントページなど） */
+  commentLink?: { text: string; url: string };
+  comment?: string;
+  dlUrl: string;
+}
+const chartSabun = (config as { chartSabun: ChartSabun[] }).chartSabun;
+const others = (config as { other: Other[] }).other;
 ---
 
 <CommonLayout siteType="website" page={products}>
   <main>
-    <section>
+    <section id="original-bms">
       <ArticleTitle text={products} />
       <h1>Original BMS</h1>
       <div class="bms-container">
         {originalBms.map((bms) => <BmsItem bms={bms} />)}
       </div>
     </section>
-    <section>
+    <section id="bga-sabun">
       <h1>BGA差分</h1>
       <div class="bms-container">
         {bgaBms.map((bms) => <BmsItem bms={bms} />)}
+      </div>
+    </section>
+    <section id="chart-sabun">
+      <h1>譜面差分</h1>
+      <div class="sabun-scroll">
+        <table class="sabun-table">
+          <thead>
+            <tr>
+              <th scope="col">Title</th>
+              <th scope="col">Source</th>
+              <th scope="col">Comment</th>
+              <th scope="col">DL</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              chartSabun.map(
+                ({ title, source, commentLink, comment, dlUrl }) => (
+                  <tr>
+                    <td>{title}</td>
+                    <td>
+                      {source.url ? (
+                        <a href={source.url} target="_blank" rel="noopener">
+                          {source.name}
+                        </a>
+                      ) : (
+                        source.name
+                      )}
+                    </td>
+                    <td>
+                      {commentLink && (
+                        <a
+                          href={commentLink.url}
+                          target="_blank"
+                          rel="noopener"
+                        >
+                          {commentLink.text}
+                        </a>
+                      )}
+                      {comment}
+                    </td>
+                    <td>
+                      <a
+                        href={dlUrl}
+                        download
+                        aria-label={`${title}をダウンロード`}
+                      >
+                        <svg
+                          class="sabun-dl-icon"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path d="M12 4V18M6 12L12 18L18 12" />
+                        </svg>
+                      </a>
+                    </td>
+                  </tr>
+                ),
+              )
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="products-other">
+      <h1>Other</h1>
+      <div class="bms-container">
+        {others.map((other) => <OtherItem other={other} />)}
       </div>
     </section>
   </main>
@@ -35,5 +115,49 @@ const bgaBms = allBms.filter(isBga);
     display: flex;
     flex-wrap: wrap;
     gap: 2rem;
+  }
+
+  /* ---------- 譜面差分 ---------- */
+  .sabun-scroll {
+    overflow-x: auto;
+  }
+  .sabun-table {
+    width: 100%;
+    min-width: 64rem;
+    border-collapse: collapse;
+    border-top: 1px solid var(--color-gray-dark);
+    border-bottom: 1px solid var(--color-gray-dark);
+    font-size: var(--font-size-sm);
+    text-align: left;
+  }
+  .sabun-table th,
+  .sabun-table td {
+    padding: 0.8rem 1rem;
+    vertical-align: middle;
+  }
+  .sabun-table thead th {
+    border-bottom: 1px solid var(--color-gray-light);
+    font-weight: bold;
+  }
+  .sabun-table th:last-child,
+  .sabun-table td:last-child {
+    width: 4rem;
+    text-align: center;
+  }
+  .sabun-dl-icon {
+    display: inline-block;
+    width: 1.8rem;
+    height: 1.8rem;
+    vertical-align: middle;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s;
+  }
+  .sabun-table a:hover .sabun-dl-icon,
+  .sabun-table a:focus-visible .sabun-dl-icon {
+    transform: translateY(0.2rem);
   }
 </style>

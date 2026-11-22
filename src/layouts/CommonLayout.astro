@@ -107,11 +107,17 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
     }
     main {
       min-height: 100vh;
+    }
+    main:not(.index-main) {
       margin-top: 12rem;
       margin-bottom: 5.5rem;
     }
     section {
       margin: 1.4rem 0;
+      a {
+        color: var(--color-a);
+        text-decoration: underline;
+      }
     }
     main > section {
       width: min(100%, 136.6rem);
@@ -152,10 +158,6 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
       display: inline-block;
       width: 1.6rem;
       margin-right: 0.3rem;
-    }
-    a:not(header a):not(.sns-container a) {
-      color: var(--color-a);
-      text-decoration: underline;
     }
   </style>
 </html>

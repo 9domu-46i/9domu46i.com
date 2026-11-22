@@ -37,9 +37,9 @@ interface Props {
 
 const { bms } = Astro.props;
 
-// src/img/bms 内の画像を拡張子に関係なくファイル名で引けるようにする
+// src/img/products 内の画像を拡張子に関係なくファイル名で引けるようにする
 const images = import.meta.glob<{ default: ImageMetadata }>(
-  "../img/bms/*.{jpg,jpeg,png,webp,gif}",
+  "../img/products/*.{jpg,jpeg,png,webp,gif}",
   { eager: true },
 );
 const imageEntry = Object.entries(images).find(
@@ -57,6 +57,7 @@ const levelGroups = (bms.levels ?? []).reduce<Map<number, BmsLevel["level"][]>>(
 );
 
 const dialogId = `bms-dialog-${bms.id}`;
+const hasSubArtist = (bms.subArtist?.length ?? 0) > 0;
 ---
 
 <div class="bms-item">
@@ -108,7 +109,7 @@ const dialogId = `bms-dialog-${bms.id}`;
       <p>{bms.genre}</p>
       <p class="bms-title">{bms.title}</p>
       <p>{bms.artist}</p>
-      <div class="bms-dialog-line"></div>
+      {hasSubArtist && <div class="bms-dialog-line" />}
       {
         bms.subArtist?.map(({ name, role, link }) => (
           <p class="bms-sub">
@@ -123,7 +124,7 @@ const dialogId = `bms-dialog-${bms.id}`;
           </p>
         ))
       }
-      <div class="bms-dialog-line"></div>
+      {bms.eventTitle && <div class="bms-dialog-line" />}
       {
         bms.eventTitle && (
           <p class="bms-sub">
@@ -138,7 +139,7 @@ const dialogId = `bms-dialog-${bms.id}`;
           </p>
         )
       }
-      <div class="bms-dialog-line"></div>
+      {levelGroups.size > 0 && <div class="bms-dialog-line" />}
       {
         levelGroups.size > 0 && (
           <table class="bms-levels">

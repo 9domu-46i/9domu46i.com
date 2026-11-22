@@ -1,24 +1,5 @@
+# 自作BMS
 originalBms:
-  - id: "dombga1"
-    title: "kamal daura"
-    genre: "Indian Ragga Jungle"
-    artist: "haikawa hldgs"
-    eventTitle: "BGA PARTY CLASSIC / UNLIMITED"
-    eventLink: "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=6&event=124"
-    dlUrl: "https://9domu46i.com/BMS/DOMBGA_haikawa_kamardaura.zip"
-    mainDlUrl: "http://www.mediafire.com/file/shwrl8ehcb0brrr/haikawa_kamardaura.zip"
-    image: "bga-1"
-  - id: "dombga2"
-    title: "mi/t"
-    genre: "Minimal Techno"
-    artist: "Block"
-    eventTitle: "Lux in tenebris"
-    eventLink: "https://event.yaruki0.net/lux-in-tenebris2022/impression/2"
-    preview:
-      - youtube: "EH-EuSyDeG0"
-    dlUrl: "https://9domu46i.com/BMS/DOMBGA_mit.zip"
-    mainDlUrl: "https://drive.google.com/file/d/1KZiSCHZGfDE_fsKZTTxjLwRg421tVh68/view"
-    image: "bga-2"
   - id: "dom1"
     title: "ウチナルココロ"
     genre: "Electronica"
@@ -894,3 +875,83 @@ originalBms:
       - youtube: "KF4nqnNP5AU"
     dlUrl: "https://9domu46i.com/BMS/DOM51_dekigokoro.zip"
     image: "bms-51"
+
+# BGA差分
+bgaSabun:
+  - id: "dombga1"
+    title: "kamal daura"
+    genre: "Indian Ragga Jungle"
+    artist: "haikawa hldgs"
+    eventTitle: "BGA PARTY CLASSIC / UNLIMITED"
+    eventLink: "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=6&event=124"
+    dlUrl: "https://9domu46i.com/BMS/DOMBGA_haikawa_kamardaura.zip"
+    mainDlUrl: "http://www.mediafire.com/file/shwrl8ehcb0brrr/haikawa_kamardaura.zip"
+    image: "bga-1"
+  - id: "dombga2"
+    title: "mi/t"
+    genre: "Minimal Techno"
+    artist: "Block"
+    eventTitle: "Lux in tenebris"
+    eventLink: "https://event.yaruki0.net/lux-in-tenebris2022/impression/2"
+    preview:
+      - youtube: "EH-EuSyDeG0"
+    dlUrl: "https://9domu46i.com/BMS/DOMBGA_mit.zip"
+    mainDlUrl: "https://drive.google.com/file/d/1KZiSCHZGfDE_fsKZTTxjLwRg421tVh68/view"
+    image: "bga-2"
+
+# 譜面差分
+chartSabun:
+  - title: "Experimental Weaponry [5key sabun]"
+    source:
+      name: "RIN"
+      url: "https://mega.nz/file/oA9UEKQQ#wqAIwfO5Hn7FguF-xR4RqFIxXjaXAePd2Z7nBGsejLg"
+    commentLink:
+      text: "SUPERVARIATION 第一回"
+      url: "http://rattoto10.blog.fc2.com/blog-entry-11.html"
+    comment: "に提出したやつです"
+    dlUrl: "https://9domu46i.com/sabun/Experimental_Weaponry_5ksabun.zip"
+  - title: "Nu Flame [5key sabun]"
+    source:
+      name: "Hyparpax"
+      url: "https://drive.google.com/file/d/1l1wvoQzXXQPoGgrHOHYvs6QYKsJs0451/view?usp=sharing"
+    commentLink:
+      text: "BE-MUSIC Special Selection 2021"
+      url: "https://hpx.getonpictochat.com/bmss/2021/"
+    comment: "に提出したやつです"
+    dlUrl: "https://9domu46i.com/sabun/_nuflame_5k_sabun.zip"
+  - title: "Progressive? [??????]"
+    source:
+      name: "Saikoro"
+      url: "https://www.mediafire.com/file/wsx7qcxj59ccs1h/progre.zip"
+    commentLink:
+      text: "ベリハ差分企画"
+      url: "http://rattoto10.blog.fc2.com/blog-entry-6.html"
+    comment: "に提出したやつです"
+    dlUrl: "https://9domu46i.com/sabun/progre_vh.zip"
+  - title: "Fallen [堕ちたな(確信)]"
+    source:
+      name: "sinzin"
+      url: "https://drive.google.com/file/d/0B6UORKrI6KIuUXpPQ2xCYlZqLVE/view?resourcekey=0-jJalrlX1YOdHMbsQkPBHwQ"
+    comment: "ベリハ判定です"
+    dlUrl: "https://9domu46i.com/sabun/fallen_eyedog.zip"
+  - title: "Theme [Oh...]"
+    source:
+      name: "ProjectG"
+      url: "https://venue.bmssearch.net/bmsshuin2/99"
+    comment: "ベリハ判定です"
+    dlUrl: "https://9domu46i.com/sabun/THEME_oh.zip"
+
+# その他
+other:
+  - title: 'BMS Package "ゆるゆる"'
+    description: "平和主義BMSパッケージを企画しています。"
+    url: "http://9domu46i.com/yuruyuru/top.html"
+    image: "other-1"
+  - title: "SAN値が下がるBMSリスト"
+    description: "難易度表の体でホラー系BMSをまとめています。"
+    url: "https://bmssearch.net/playlists/qkoyk6BP_zYYTe"
+    image: "other-2"
+  - title: "ゴケン難易度表"
+    description: "おそらく史上初の5鍵BMS専門の難易度表です。"
+    url: "https://9domu46i.com/5k/index.html"
+    image: "other-3"
