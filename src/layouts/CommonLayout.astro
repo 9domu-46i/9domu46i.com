@@ -109,6 +109,8 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
       min-height: 100vh;
     }
     main:not(.index-main) {
+      /* 狭い画面で中身が画面端に貼り付かないように */
+      padding-inline: 2rem;
       margin-top: 12rem;
       margin-bottom: 5.5rem;
     }
@@ -158,6 +160,46 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
       display: inline-block;
       width: 1.6rem;
       margin-right: 0.3rem;
+    }
+
+    /* ---------- カード一覧のグリッド（BmsItem / LinkCard 共通） ---------- */
+    /*
+     * 最大列数で割った幅 と 最小幅 の大きい方を列の最小幅にする。
+     * → 広い画面では最大列数で止まり、狭まると最小幅を割らないよう列が減っていく。
+     * 列数は .card-grid-3col / .card-grid-5col で指定する。
+     */
+    .card-grid {
+      --gap: 2rem;
+      --max-cols: 3;
+      --min-col: 28rem;
+      display: grid;
+      gap: var(--gap);
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            var(--min-col),
+            (100% - (var(--max-cols) - 1) * var(--gap)) / var(--max-cols)
+          ),
+          1fr
+        )
+      );
+    }
+    .card-grid-3col {
+      --max-cols: 3;
+      --min-col: 28rem;
+    }
+    .card-grid-5col {
+      --max-cols: 5;
+      --min-col: 20rem;
+    }
+    /*
+     * LinkCard を並べるときは、黒帯の高さをそろえる subgrid 用の行設定にする
+     * （詳細は LinkCard.astro のコメント参照）。行間は LinkCard の margin-bottom で空ける。
+     */
+    .card-grid:has(> .link-card) {
+      grid-auto-rows: min-content auto;
+      row-gap: 0;
     }
   </style>
 </html>

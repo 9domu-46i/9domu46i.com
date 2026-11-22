@@ -1,0 +1,122 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import arrow from "../img/arrow.svg";
+
+export interface LinkCardItem {
+  title: string;
+  description?: string;
+  url: string;
+  image?: string;
+  tags?: string[];
+}
+
+interface Props {
+  item: LinkCardItem;
+  aspectRatio?: string;
+}
+
+const { item, aspectRatio = "13 / 8" } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "../img/{products,works}/*.{jpg,jpeg,png,webp,gif}",
+  { eager: true },
+);
+const imageEntry = Object.entries(images).find(
+  ([path]) => path.replace(/^.*\//, "").replace(/\.[^.]+$/, "") === item.image,
+);
+const image = imageEntry?.[1].default;
+---
+
+<a
+  class="link-card"
+  href={item.url}
+  target="_blank"
+  rel="noopener"
+  style={{ "--aspect-ratio": aspectRatio }}
+>
+  {
+    image ? (
+      <Image
+        class="link-card-image"
+        src={image}
+        alt=""
+        width={514}
+        format={image.format === "gif" ? "gif" : undefined}
+      />
+    ) : (
+      <div class="link-card-image link-no-image" />
+    )
+  }
+  <div class="link-card-text">
+    <p class="link-title">{item.title}</p>
+    {item.description && <p>{item.description}</p>}
+    <Image class="link-card-arrow" src={arrow} alt="" aria-hidden="true" />
+  </div>
+</a>
+
+<style>
+  p {
+    margin: 0;
+  }
+
+  .link-card {
+    position: relative;
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    margin-bottom: var(--gap, 2rem);
+    overflow: hidden;
+    color: var(--color-white);
+    text-align: left;
+    text-decoration: none;
+  }
+  .link-card::before {
+    content: "";
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    min-height: 0;
+    aspect-ratio: var(--aspect-ratio);
+  }
+  .link-card-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+  .link-card:hover .link-card-image,
+  .link-card:focus-visible .link-card-image {
+    transform: scale(1.1);
+  }
+  .link-no-image {
+    background-color: var(--color-gray-light);
+  }
+  .link-card-text {
+    position: relative;
+    grid-row: 2;
+    grid-column: 1;
+    padding: 0.8rem 3.2rem 0.8rem 1rem;
+    background-color: rgb(12 12 12 / 70%);
+    p {
+      font-size: var(--font-size-sm);
+    }
+    .link-title {
+      font-size: var(--font-size-p);
+      font-weight: bold;
+    }
+  }
+  .link-card-arrow {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.8rem;
+    width: 1.6rem;
+    height: auto;
+    transition: transform 0.3s;
+  }
+  .link-card:hover .link-card-arrow,
+  .link-card:focus-visible .link-card-arrow {
+    transform: translate(0.3rem, -0.3rem);
+  }
+</style>

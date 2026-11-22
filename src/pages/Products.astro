@@ -2,13 +2,11 @@
 import CommonLayout from "../layouts/CommonLayout.astro";
 import ArticleTitle from "../components/ArticleTitle.astro";
 import BmsItem, { type Bms } from "../components/BmsItem.astro";
-import OtherItem, { type Other } from "../components/OtherItem.astro";
+import LinkCard, { type LinkCardItem } from "../components/LinkCard.astro";
 import config from "../config/config.yml";
 
-const products = "Products";
-const originalBms = (
-  config as { originalBms: Bms[] }
-).originalBms.toReversed();
+const siteTitle = "Products";
+const originalBms = (config as { originalBms: Bms[] }).originalBms.toReversed();
 const bgaBms = (config as { bgaSabun: Bms[] }).bgaSabun.toReversed();
 
 interface ChartSabun {
@@ -21,21 +19,21 @@ interface ChartSabun {
   dlUrl: string;
 }
 const chartSabun = (config as { chartSabun: ChartSabun[] }).chartSabun;
-const others = (config as { other: Other[] }).other;
+const others = (config as { other: LinkCardItem[] }).other;
 ---
 
-<CommonLayout siteType="website" page={products}>
+<CommonLayout siteType="website" page={siteTitle}>
   <main>
     <section id="original-bms">
-      <ArticleTitle text={products} />
+      <ArticleTitle text={siteTitle} />
       <h1>Original BMS</h1>
-      <div class="bms-container">
+      <div class="card-grid card-grid-5col">
         {originalBms.map((bms) => <BmsItem bms={bms} />)}
       </div>
     </section>
     <section id="bga-sabun">
       <h1>BGA差分</h1>
-      <div class="bms-container">
+      <div class="card-grid card-grid-5col">
         {bgaBms.map((bms) => <BmsItem bms={bms} />)}
       </div>
     </section>
@@ -103,20 +101,14 @@ const others = (config as { other: Other[] }).other;
     </section>
     <section id="products-other">
       <h1>Other</h1>
-      <div class="bms-container">
-        {others.map((other) => <OtherItem other={other} />)}
+      <div class="card-grid card-grid-3col">
+        {others.map((other) => <LinkCard item={other} />)}
       </div>
     </section>
   </main>
 </CommonLayout>
 
 <style>
-  .bms-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2rem;
-  }
-
   /* ---------- 譜面差分 ---------- */
   .sabun-scroll {
     overflow-x: auto;

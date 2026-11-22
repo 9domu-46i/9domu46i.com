@@ -209,10 +209,12 @@ const hasSubArtist = (bms.subArtist?.length ?? 0) > 0;
     html.style.paddingRight = "";
   };
 
-  document.querySelectorAll<HTMLDialogElement>(".bms-dialog").forEach((dialog) => {
-    // ×ボタン・Escキーどちらで閉じても close イベントが飛ぶ
-    dialog.addEventListener("close", unlockScroll);
-  });
+  document
+    .querySelectorAll<HTMLDialogElement>(".bms-dialog")
+    .forEach((dialog) => {
+      // ×ボタン・Escキーどちらで閉じても close イベントが飛ぶ
+      dialog.addEventListener("close", unlockScroll);
+    });
 
   document
     .querySelectorAll<HTMLButtonElement>("[data-dialog-open]")
@@ -245,7 +247,7 @@ const hasSubArtist = (bms.subArtist?.length ?? 0) > 0;
   .bms-card {
     position: relative;
     display: block;
-    width: 25.7rem;
+    width: 100%;
     aspect-ratio: 1 / 1;
     padding: 0;
     overflow: hidden;
