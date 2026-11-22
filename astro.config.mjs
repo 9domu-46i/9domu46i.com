@@ -4,10 +4,14 @@ import { unified } from '@astrojs/markdown-remark';
 import remarkBreaks from "remark-breaks";
 import remarkLinkCard from 'remark-link-card-plus';
 import remarkGithubAlerts from 'remark-github-alerts';
+import yaml from '@rollup/plugin-yaml';
 
 // https://astro.build/config
 export default defineConfig({
 	site: "https://9domu46i.com",
+	vite: {
+		plugins: [yaml()]
+	},
 	fonts: [{
 		provider: fontProviders.local(),
 		name: "MOBO",

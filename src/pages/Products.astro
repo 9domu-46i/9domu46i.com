@@ -1,0 +1,39 @@
+---
+import CommonLayout from "../layouts/CommonLayout.astro";
+import ArticleTitle from "../components/ArticleTitle.astro";
+import BmsItem, { type Bms } from "../components/BmsItem.astro";
+import config from "../config/config.yml";
+
+const products = "Products";
+const allBms = (config as { originalBms: Bms[] }).originalBms.toReversed();
+// id が dombga〜 のものは BGA差分として別セクションに分ける
+const isBga = (bms: Bms) => bms.id.startsWith("dombga");
+const originalBms = allBms.filter((bms) => !isBga(bms));
+const bgaBms = allBms.filter(isBga);
+---
+
+<CommonLayout siteType="website" page={products}>
+  <main>
+    <section>
+      <ArticleTitle text={products} />
+      <h1>Original BMS</h1>
+      <div class="bms-container">
+        {originalBms.map((bms) => <BmsItem bms={bms} />)}
+      </div>
+    </section>
+    <section>
+      <h1>BGA差分</h1>
+      <div class="bms-container">
+        {bgaBms.map((bms) => <BmsItem bms={bms} />)}
+      </div>
+    </section>
+  </main>
+</CommonLayout>
+
+<style>
+  .bms-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+</style>

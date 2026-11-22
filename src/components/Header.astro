@@ -26,12 +26,16 @@ const pages = ["Index", "About", "Products", "Works", "Blog"];
 <style>
   header {
     position: fixed;
+    z-index: 999;
     top: 0;
     padding: 1.8rem 4.6rem;
+    /* ダイアログでスクロールをロックしている間、消えたスクロールバー分を補う */
+    padding-right: calc(4.6rem + var(--scroll-lock-gap, 0px));
     width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background-color: var(--color-white);
     nav {
       font-size: var(--font-size-h1);
       height: min-content;

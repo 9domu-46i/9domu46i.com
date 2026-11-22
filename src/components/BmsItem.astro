@@ -1,0 +1,415 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { YouTube } from "astro-embed";
+import arrow from "../img/arrow.svg";
+
+export interface BmsLevel {
+  type: number;
+  level: number | string;
+}
+
+export interface BmsSubArtist {
+  name: string;
+  role: string;
+  link?: string;
+}
+
+export interface Bms {
+  id: string;
+  title: string;
+  genre: string;
+  artist: string;
+  subArtist?: BmsSubArtist[];
+  eventTitle?: string;
+  eventLink?: string;
+  levels?: BmsLevel[];
+  preview?: { youtube: string }[];
+  dlUrl?: string;
+  /** BGA差分の場合の本体（音源パッケージ）配布先 */
+  mainDlUrl?: string;
+  image?: string;
+}
+
+interface Props {
+  bms: Bms;
+}
+
+const { bms } = Astro.props;
+
+// src/img/bms 内の画像を拡張子に関係なくファイル名で引けるようにする
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "../img/bms/*.{jpg,jpeg,png,webp,gif}",
+  { eager: true },
+);
+const imageEntry = Object.entries(images).find(
+  ([path]) => path.replace(/^.*\//, "").replace(/\.[^.]+$/, "") === bms.image,
+);
+const image = imageEntry?.[1].default;
+
+// 同じtypeのlevelをまとめる（登場順を維持）
+const levelGroups = (bms.levels ?? []).reduce<Map<number, BmsLevel["level"][]>>(
+  (groups, { type, level }) => {
+    groups.set(type, [...(groups.get(type) ?? []), level]);
+    return groups;
+  },
+  new Map(),
+);
+
+const dialogId = `bms-dialog-${bms.id}`;
+---
+
+<div class="bms-item">
+  <button
+    type="button"
+    class="bms-card"
+    data-dialog-open={dialogId}
+    aria-haspopup="dialog"
+  >
+    {
+      image ? (
+        <Image class="bms-card-image" src={image} alt="" width={514} />
+      ) : (
+        <div class="bms-card-image bms-no-image" />
+      )
+    }
+    <div class="bms-card-text">
+      <p>{bms.genre}</p>
+      <p class="bms-title">{bms.title}</p>
+      <p>{bms.artist}</p>
+      <Image class="bms-card-arrow" src={arrow} alt="" aria-hidden="true" />
+    </div>
+  </button>
+
+  <dialog id={dialogId} class="bms-dialog" aria-label={bms.title}>
+    <button
+      type="button"
+      class="bms-dialog-close"
+      data-dialog-close
+      aria-label="閉じる"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 5L19 19M19 5L5 19"></path>
+      </svg>
+    </button>
+    <div class="bms-dialog-body">
+      {
+        image ? (
+          <Image
+            class="bms-dialog-image"
+            src={image}
+            alt={`${bms.title}のジャケット画像`}
+            width={1600}
+          />
+        ) : (
+          <div class="bms-dialog-image bms-no-image" />
+        )
+      }
+      <p>{bms.genre}</p>
+      <p class="bms-title">{bms.title}</p>
+      <p>{bms.artist}</p>
+      <div class="bms-dialog-line"></div>
+      {
+        bms.subArtist?.map(({ name, role, link }) => (
+          <p class="bms-sub">
+            {role}:{" "}
+            {link ? (
+              <a href={link} target="_blank" rel="noopener">
+                {name}
+              </a>
+            ) : (
+              name
+            )}
+          </p>
+        ))
+      }
+      <div class="bms-dialog-line"></div>
+      {
+        bms.eventTitle && (
+          <p class="bms-sub">
+            EVENT:
+            {bms.eventLink ? (
+              <a href={bms.eventLink} target="_blank" rel="noopener">
+                {bms.eventTitle}
+              </a>
+            ) : (
+              "None"
+            )}
+          </p>
+        )
+      }
+      <div class="bms-dialog-line"></div>
+      {
+        levelGroups.size > 0 && (
+          <table class="bms-levels">
+            <tbody>
+              {[...levelGroups].map(([type, levels]) => (
+                <tr>
+                  <th scope="row">{type}K</th>
+                  {levels.map((level) => (
+                    <td>{level}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )
+      }
+      {
+        bms.preview?.map(({ youtube }) => (
+          <div class="bms-preview">
+            <YouTube id={youtube} />
+          </div>
+        ))
+      }
+      {
+        (bms.dlUrl || bms.mainDlUrl) && (
+          <div class="bms-downloads">
+            {bms.dlUrl && (
+              <a class="bms-download" href={bms.dlUrl} download>
+                {bms.mainDlUrl ? "BGA Download" : "Download"}
+              </a>
+            )}
+            {bms.mainDlUrl && (
+              <a
+                class="bms-download"
+                href={bms.mainDlUrl}
+                target="_blank"
+                rel="noopener"
+              >
+                本体 Download
+              </a>
+            )}
+          </div>
+        )
+      }
+    </div>
+  </dialog>
+</div>
+
+<script>
+  // ダイアログ表示中は背景ページのスクロールを止める。
+  // kiso.css の scrollbar-gutter: stable で残る隙間を、同じ幅の padding に置き換えて
+  // backdrop で覆えるようにし、レイアウトのずれも防ぐ。
+  const html = document.documentElement;
+
+  const lockScroll = () => {
+    const scrollbarWidth = window.innerWidth - html.clientWidth;
+    html.style.setProperty("--scroll-lock-gap", `${scrollbarWidth}px`);
+    html.style.scrollbarGutter = "auto";
+    html.style.overflow = "hidden";
+    html.style.paddingRight = `${scrollbarWidth}px`;
+  };
+
+  const unlockScroll = () => {
+    html.style.removeProperty("--scroll-lock-gap");
+    html.style.scrollbarGutter = "";
+    html.style.overflow = "";
+    html.style.paddingRight = "";
+  };
+
+  document.querySelectorAll<HTMLDialogElement>(".bms-dialog").forEach((dialog) => {
+    // ×ボタン・Escキーどちらで閉じても close イベントが飛ぶ
+    dialog.addEventListener("close", unlockScroll);
+  });
+
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-dialog-open]")
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        const dialog = document.getElementById(
+          button.dataset.dialogOpen ?? "",
+        ) as HTMLDialogElement | null;
+        if (!dialog) return;
+        lockScroll();
+        dialog.showModal();
+      });
+    });
+
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-dialog-close]")
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        button.closest("dialog")?.close();
+      });
+    });
+</script>
+
+<style>
+  p {
+    margin: 0;
+  }
+
+  /* ---------- カード ---------- */
+  .bms-card {
+    position: relative;
+    display: block;
+    width: 25.7rem;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    background: none;
+    color: var(--color-white);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .bms-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+  .bms-card:hover .bms-card-image,
+  .bms-card:focus-visible .bms-card-image {
+    transform: scale(1.1);
+  }
+  .bms-no-image {
+    background-color: var(--color-gray-light);
+  }
+  .bms-card-text {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 0.8rem 3.2rem 0.8rem 1rem;
+    background-color: rgb(12 12 12 / 70%);
+    p {
+      font-size: var(--font-size-sm);
+    }
+    .bms-title {
+      font-size: var(--font-size-p);
+      font-weight: bold;
+    }
+  }
+  .bms-card-arrow {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.8rem;
+    width: 1.6rem;
+    height: auto;
+    transition: transform 0.3s;
+  }
+  .bms-card:hover .bms-card-arrow,
+  .bms-card:focus-visible .bms-card-arrow {
+    transform: translate(0.3rem, -0.3rem);
+  }
+
+  /* ---------- ダイアログ ---------- */
+  .bms-dialog {
+    width: min(85.2rem, 100% - 4rem);
+    height: min(93.3rem, 100% - 4rem);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: none;
+    overflow: visible;
+    background-color: var(--color-white);
+    color: var(--color-black);
+  }
+  .bms-dialog::backdrop {
+    background-color: rgb(0 0 0 / 70%);
+  }
+  .bms-dialog-body {
+    height: 100%;
+    padding: 4rem;
+    box-sizing: border-box;
+    overflow-y: auto;
+  }
+  .bms-dialog-body .bms-title {
+    font-size: var(--font-size-h1);
+    font-weight: bold;
+  }
+  .bms-dialog-line {
+    width: 10%;
+    height: 0.1rem;
+    background-color: var(--color-gray-light);
+    margin: 0.7rem 0.3rem;
+  }
+  .bms-dialog-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1.6rem;
+  }
+  .bms-dialog-image.bms-no-image {
+    aspect-ratio: 1 / 1;
+  }
+  .bms-dialog-close {
+    position: absolute;
+    top: -2rem;
+    right: -2rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    cursor: pointer;
+    svg {
+      width: 2.4rem;
+      height: 2.4rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      transition: transform 0.2s;
+    }
+  }
+  .bms-dialog-close:hover svg,
+  .bms-dialog-close:focus-visible svg {
+    transform: scale(1.2);
+  }
+  .bms-levels {
+    margin-top: 1.2rem;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+  }
+  .bms-levels th,
+  .bms-levels td {
+    min-width: 2.4rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--color-black);
+    text-align: center;
+  }
+  .bms-levels th {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    font-weight: bold;
+  }
+  .bms-levels td {
+    background-color: var(--color-white);
+  }
+  .bms-preview {
+    margin-top: 1.6rem;
+  }
+  .bms-preview :global(lite-youtube) {
+    max-width: none;
+  }
+  .bms-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+  }
+  .bms-download {
+    display: block;
+    min-width: 15rem;
+    padding: 0.6rem 2rem;
+    border-radius: 0.4rem;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    transition: opacity 0.3s;
+  }
+  .bms-download:hover,
+  .bms-download:focus-visible {
+    opacity: 0.8;
+  }
+</style>
