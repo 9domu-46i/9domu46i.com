@@ -96,6 +96,16 @@ const siteTitle = "About";
     .about-kudomu-container {
       display: flex;
       gap: 2rem;
+      img {
+        flex-shrink: 0;
+        max-width: 100%;
+        height: auto;
+      }
+    }
+    .about-kudomu-detail {
+      /* 長い英単語・URL でも横にはみ出さないように */
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
     .list-skills {
       display: grid;
@@ -111,15 +121,39 @@ const siteTitle = "About";
       margin-bottom: 0.2rem;
       margin-inline: 1rem;
     }
+    /* 左右の margin（1rem ずつ）込みで 100% を超えないように */
     .img-eye-dog {
-      width: min(100%, 53.5rem);
+      width: min(100% - 2rem, 53.5rem);
       height: auto;
       float: right;
     }
     .img-kuchi-ningen {
-      width: min(100%, 55rem);
+      width: min(100% - 2rem, 55rem);
       height: auto;
       float: left;
+    }
+
+    /*
+     * 狭い画面: 画像と文章を縦に並べる
+     * キャラクター紹介は画像が大きく、900px 未満で回り込ませると横の文章欄が細くなりすぎるので早めに切り替える
+     */
+    @media (width < 900px) {
+      .about-character img {
+        float: none;
+        display: block;
+        margin: 0 auto 1.4rem;
+      }
+      .img-eye-dog {
+        width: min(100%, 53.5rem);
+      }
+      .img-kuchi-ningen {
+        width: min(100%, 55rem);
+      }
+    }
+    @media (width < 576px) {
+      .about-kudomu-container {
+        flex-direction: column;
+      }
     }
   </style>
 </CommonLayout>

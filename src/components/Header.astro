@@ -8,9 +8,19 @@ const { currentPage } = Astro.props;
 const pages = ["Index", "About", "Products", "Works", "Blog"];
 ---
 
-<header>
-  <img src={logo.src} alt="空読無白眼資料館" />
-  <nav>
+<header class="site-header">
+  <img class="header-logo" src={logo.src} alt="空読無白眼資料館" />
+  <!-- 幅 950px 以下で表示されるハンバーガーボタン -->
+  <button
+    class="header-menu-button"
+    type="button"
+    aria-label="メニュー"
+    aria-expanded="false"
+    aria-controls="header-nav"
+  >
+    <span></span>
+  </button>
+  <nav id="header-nav">
     {
       pages.map((pagesItem) => (
         <a
@@ -23,8 +33,9 @@ const pages = ["Index", "About", "Products", "Works", "Blog"];
     }
   </nav>
 </header>
+
 <style>
-  header {
+  .site-header {
     position: fixed;
     z-index: 999;
     top: 0;
@@ -35,11 +46,143 @@ const pages = ["Index", "About", "Products", "Works", "Blog"];
     justify-content: space-between;
     align-items: center;
     background-color: var(--color-white);
+  }
+  nav {
+    flex-shrink: 0;
+    font-size: var(--font-size-h1);
+    height: min-content;
+    display: flex;
+    gap: 5.5rem;
+    white-space: nowrap;
+  }
+  .header-menu-button {
+    display: none;
+  }
+  /* ハンバーガーに切り替わる直前の幅でもナビが 1 行に収まるよう、間隔を詰める */
+  @media (width <= 1200px) {
     nav {
-      font-size: var(--font-size-h1);
-      height: min-content;
+      gap: 3.2rem;
+    }
+  }
+
+  /* ---------- 幅 950px 以下: ハンバーガーメニュー ---------- */
+  @media (width <= 950px) {
+    .site-header {
+      padding: 1.8rem 2rem;
+      padding-right: calc(2rem + var(--scroll-lock-gap, 0px));
+    }
+    .header-logo {
+      width: min(29.7rem, 60vw);
+      height: auto;
+    }
+
+    /* 三本線（span が真ん中の線、::before / ::after が上下の線）。開くと × になる */
+    .header-menu-button {
+      display: grid;
+      place-items: center;
+      width: 4.4rem;
+      height: 4.4rem;
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: pointer;
+      span,
+      span::before,
+      span::after {
+        display: block;
+        width: 3rem;
+        height: 0.3rem;
+        background-color: var(--color-black);
+        transition:
+          transform 0.3s,
+          background-color 0.3s;
+      }
+      span {
+        position: relative;
+      }
+      span::before,
+      span::after {
+        content: "";
+        position: absolute;
+        left: 0;
+      }
+      span::before {
+        transform: translateY(-0.9rem);
+      }
+      span::after {
+        transform: translateY(0.9rem);
+      }
+    }
+    .header-menu-button[aria-expanded="true"] {
+      span {
+        background-color: transparent;
+      }
+      span::before {
+        transform: rotate(45deg);
+      }
+      span::after {
+        transform: rotate(-45deg);
+      }
+    }
+
+    /* メニューはヘッダーの下に縦に開く */
+    nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      padding: 0 2rem 1.4rem;
+      border-bottom: 1px solid var(--color-gray-light);
+      background-color: var(--color-white);
+      a {
+        padding: 1.2rem 0;
+        border-top: 1px solid var(--color-gray-light);
+      }
+    }
+    .site-header:has(.header-menu-button[aria-expanded="true"]) nav {
       display: flex;
-      gap: 5.5rem;
     }
   }
 </style>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header");
+  const button = header?.querySelector<HTMLButtonElement>(".header-menu-button");
+  const nav = header?.querySelector<HTMLElement>("nav");
+
+  if (header && button && nav) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "メニューを閉じる" : "メニュー");
+    };
+    const isOpen = () => button.getAttribute("aria-expanded") === "true";
+
+    button.addEventListener("click", () => setOpen(!isOpen()));
+
+    // リンクを押したら閉じる（同じページ内リンクでも閉じるように）
+    nav.addEventListener("click", (event) => {
+      if ((event.target as Element).closest("a")) setOpen(false);
+    });
+
+    // メニューの外を押したら閉じる
+    document.addEventListener("click", (event) => {
+      if (isOpen() && !header.contains(event.target as Node)) setOpen(false);
+    });
+
+    // Esc で閉じてボタンにフォーカスを戻す
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen()) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+
+    // 幅が 950px を超えたら（通常のナビに戻ったら）閉じておく
+    matchMedia("(width > 950px)").addEventListener("change", (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>
