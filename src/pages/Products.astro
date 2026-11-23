@@ -2,6 +2,7 @@
 import CommonLayout from "../layouts/CommonLayout.astro";
 import ArticleTitle from "../components/ArticleTitle.astro";
 import BmsItem, { type Bms } from "../components/BmsItem.astro";
+import Callout from "../components/Callout.astro";
 import LinkCard, { type LinkCardItem } from "../components/LinkCard.astro";
 import config from "../config/config.yml";
 
@@ -27,6 +28,16 @@ const others = (config as { other: LinkCardItem[] }).other;
     <section id="original-bms">
       <ArticleTitle text={siteTitle} />
       <h1>Original BMS</h1>
+      <Callout type="note">
+        <p>
+          BMSとは何か？については<a
+            href="https://ja.wikipedia.org/wiki/Be-Music_Source"
+            target="_blank"
+            rel="noopener">こちらのサイト</a
+          >を要参照。<br />
+          家でできます。
+        </p>
+      </Callout>
       <div class="card-grid card-grid-5col">
         {originalBms.map((bms) => <BmsItem bms={bms} />)}
       </div>

@@ -1,0 +1,27 @@
+---
+// /Blog/page/2, /Blog/page/3, ...
+import type { GetStaticPaths } from "astro";
+import BlogIndex from "../../../components/BlogIndex.astro";
+import {
+  BLOG_BASE,
+  getPosts,
+  getTags,
+  paginate,
+  restPageNumbers,
+} from "../../../lib/blog";
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return restPageNumbers(posts.length).map((n) => ({
+    params: { page: String(n) },
+  }));
+}) satisfies GetStaticPaths;
+
+const current = Number(Astro.params.page);
+const posts = await getPosts();
+---
+
+<BlogIndex
+  pagination={paginate(posts, current, BLOG_BASE)}
+  tags={getTags(posts)}
+/>

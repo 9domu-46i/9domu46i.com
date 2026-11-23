@@ -1,0 +1,41 @@
+---
+// タグのチップ（タグ一覧・記事カード・記事ページ共通）
+import { tagUrl } from "../lib/blog";
+
+interface Props {
+  name: string;
+  /** 表示中のタグなら true（白黒反転） */
+  current?: boolean;
+}
+
+const { name, current = false } = Astro.props;
+---
+
+<a class="tag" href={tagUrl(name)} aria-current={current ? "page" : undefined}
+  >#{name}</a
+>
+
+<style>
+  .tag {
+    display: inline-block;
+    padding: 0 1rem;
+    border: 1px solid var(--color-black);
+    background-color: var(--color-black);
+    border-radius: 0.2rem;
+    color: var(--color-white);
+    font-size: var(--font-size-sm);
+    line-height: 2.2rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+  .tag[aria-current="page"] {
+    background-color: var(--color-white);
+    color: var(--color-black);
+  }
+  @media (any-hover: hover) {
+    .tag:hover {
+      opacity: 0.7;
+    }
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+// Astro ページ用のコールアウト。markdown の > [!NOTE] と同じ HTML・同じ見た目になる。
+// 使い方: <Callout type="note"><p>本文</p></Callout>（title を省略すると種類ごとの既定タイトル）
+import "../styles/callout.css";
+import { CALLOUT_ICONS, CALLOUT_TITLES, type CalloutType } from "../lib/callout";
+
+interface Props {
+  type?: CalloutType;
+  title?: string;
+}
+
+const { type = "note", title = CALLOUT_TITLES[type] } = Astro.props;
+const icon = `data:image/svg+xml;utf8,${encodeURIComponent(CALLOUT_ICONS[type])}`;
+---
+
+<div class={`markdown-alert markdown-alert-${type}`}>
+  <p class="markdown-alert-title">
+    <span class={`octicon octicon-${type}`} style={`--oct-icon: url("${icon}")`}
+    ></span>{title}
+  </p>
+  <slot />
+</div>

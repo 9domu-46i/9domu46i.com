@@ -1,0 +1,174 @@
+---
+import { Image } from "astro:assets";
+import arrow from "../img/arrow.svg";
+import Tag from "./Tag.astro";
+import { formatDate, generatedImageUrl, postUrl, type Post } from "../lib/blog";
+import { OG_HEIGHT, OG_WIDTH } from "../lib/og";
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="post-list" style={{ "--arrow": `url(${arrow.src})` }}>
+  {
+    posts.map((post) => (
+      <li>
+        <article class="post-card">
+          <div class="post-card-thumb">
+            {post.data.image ? (
+              <Image
+                class="post-card-image"
+                src={post.data.image}
+                alt=""
+                width={514}
+              />
+            ) : (
+              <img
+                class="post-card-image"
+                src={generatedImageUrl(post)}
+                alt=""
+                width={OG_WIDTH}
+                height={OG_HEIGHT}
+                loading="lazy"
+              />
+            )}
+          </div>
+          <div class="post-card-body">
+            <time datetime={post.data.date.toISOString()}>
+              {formatDate(post.data.date)}
+            </time>
+            {/* ::after をカード全体に広げて、カードのどこを押しても記事へ飛ぶ */}
+            <h2 class="post-card-title">
+              <a href={postUrl(post)}>{post.data.title}</a>
+            </h2>
+            {post.data.tags.length > 0 && (
+              <ul class="post-card-tags">
+                {post.data.tags.map((tag) => (
+                  <li>
+                    <Tag name={tag} />
+                  </li>
+                ))}
+              </ul>
+            )}
+            <span class="post-card-read" aria-hidden="true">
+              Read
+            </span>
+          </div>
+        </article>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .post-list {
+    display: grid;
+    gap: 1.4rem;
+    margin: 1.4rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .post-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 25.6rem 1fr;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-gray-light);
+    border-radius: 0.2rem;
+    transition: background-color 0.2s;
+  }
+  .post-card-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+    /* カードが縦に伸びて左右が切れても、生成画像の左上のタイトルは残るように */
+    object-position: left top;
+  }
+  .post-card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 2rem 6rem 3.2rem 2rem;
+  }
+  time {
+    color: var(--color-gray-dark);
+    font-size: var(--font-size-sm);
+    line-height: normal;
+  }
+  .post-card-title {
+    margin: 0.2rem 0 0;
+    font-size: var(--font-size-p);
+    overflow-wrap: anywhere;
+    &::before {
+      content: none;
+    }
+    a {
+      color: var(--color-black);
+      text-decoration: none;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+    }
+  }
+  .post-card-tags {
+    /* カード全体リンク（::after）より上に出してタグを押せるようにする */
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1.2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .post-card-read {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--font-size-sm);
+    line-height: 1;
+    text-decoration: underline;
+    &::after {
+      content: "";
+      display: block;
+      width: 1.4rem;
+      height: 1.4rem;
+      /* arrow.svg は白塗りなので、マスクにして黒で塗る */
+      background-color: var(--color-black);
+      mask: var(--arrow) center / contain no-repeat;
+      transition: transform 0.3s;
+    }
+  }
+  .post-card:hover,
+  .post-card:has(.post-card-title a:focus-visible) {
+    background-color: rgb(12 12 12 / 10%);
+    .post-card-read::after {
+      transform: translate(0.3rem, -0.3rem);
+    }
+  }
+
+  @media (width < 576px) {
+    .post-card {
+      grid-template-columns: 1fr;
+    }
+    .post-card-image {
+      height: auto;
+    }
+    .post-card-body {
+      padding-right: 2rem;
+    }
+  }
+</style>

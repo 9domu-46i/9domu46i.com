@@ -1,0 +1,9 @@
+---
+// /Blog : 最新 10 件（1 ページ目）。2 ページ目以降は Blog/page/[page].astro
+import BlogIndex from "../components/BlogIndex.astro";
+import { BLOG_BASE, getPosts, getTags, paginate } from "../lib/blog";
+
+const posts = await getPosts();
+---
+
+<BlogIndex pagination={paginate(posts, 1, BLOG_BASE)} tags={getTags(posts)} />

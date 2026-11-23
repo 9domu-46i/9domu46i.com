@@ -1,0 +1,21 @@
+---
+// /Blog/tags/<tag> : そのタグの記事の最新 10 件
+import type { GetStaticPaths } from "astro";
+import BlogIndex from "../../../../components/BlogIndex.astro";
+import { getPosts, getTags, paginate, tagUrl } from "../../../../lib/blog";
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return getTags(posts).map(({ name }) => ({ params: { tag: name } }));
+}) satisfies GetStaticPaths;
+
+const { tag } = Astro.params;
+const posts = await getPosts();
+const tagged = posts.filter((post) => post.data.tags.includes(tag));
+---
+
+<BlogIndex
+  pagination={paginate(tagged, 1, tagUrl(tag))}
+  tags={getTags(posts)}
+  tag={tag}
+/>

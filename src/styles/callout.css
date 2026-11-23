@@ -1,0 +1,79 @@
+/*
+ * コールアウト。markdown の > [!NOTE] 等（remark-github-alerts）と Callout.astro の共通スタイル。
+ * 一番下に callout-bg.jpg、その上に種類ごとの色を 65% で重ねる。
+ * --alert-bg: 重ねる色（R G B）/ --alert-accent: 左の線の色
+ */
+.markdown-alert {
+  --alert-bg: 23 20 96; /* #171460 */
+  --alert-accent: #7c78e6;
+
+  margin: 1.4rem 0;
+  padding: 1.2rem 1.4rem;
+  border-left: 0.4rem solid var(--alert-accent);
+  background:
+    linear-gradient(rgb(var(--alert-bg) / 65%), rgb(var(--alert-bg) / 65%)),
+    url("../img/callout-bg.jpg") center / cover;
+  color: var(--color-white);
+}
+
+.markdown-alert > :first-child {
+  margin-top: 0;
+}
+
+.markdown-alert > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-alert p {
+  margin: 0.4rem 0;
+}
+
+.markdown-alert a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.markdown-alert code {
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.2rem;
+  background-color: rgb(252 250 242 / 20%);
+  font-size: 0.9em;
+}
+
+.markdown-alert-tip {
+  --alert-bg: 15 74 44;
+  --alert-accent: #4fbf7f;
+}
+
+.markdown-alert-important {
+  --alert-bg: 74 20 96;
+  --alert-accent: #b678e6;
+}
+
+.markdown-alert-warning {
+  --alert-bg: 92 61 0;
+  --alert-accent: #e0a43a;
+}
+
+.markdown-alert-caution {
+  --alert-bg: 92 20 20;
+  --alert-accent: #e66a6a;
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  line-height: normal;
+}
+
+/* アイコンは --oct-icon に SVG が入っているので、マスクにして文字色で塗る */
+.markdown-alert-title .octicon {
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  background-color: currentcolor;
+  mask: var(--oct-icon) center / contain no-repeat;
+}

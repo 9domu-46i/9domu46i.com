@@ -1,0 +1,32 @@
+---
+// /Blog/tags/<tag>/page/2, ...
+import type { GetStaticPaths } from "astro";
+import BlogIndex from "../../../../../components/BlogIndex.astro";
+import {
+  getPosts,
+  getTags,
+  paginate,
+  restPageNumbers,
+  tagUrl,
+} from "../../../../../lib/blog";
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return getTags(posts).flatMap(({ name, count }) =>
+    restPageNumbers(count).map((n) => ({
+      params: { tag: name, page: String(n) },
+    })),
+  );
+}) satisfies GetStaticPaths;
+
+const { tag } = Astro.params;
+const current = Number(Astro.params.page);
+const posts = await getPosts();
+const tagged = posts.filter((post) => post.data.tags.includes(tag));
+---
+
+<BlogIndex
+  pagination={paginate(tagged, current, tagUrl(tag))}
+  tags={getTags(posts)}
+  tag={tag}
+/>

@@ -1,0 +1,46 @@
+---
+import Tag from "./Tag.astro";
+import type { TagCount } from "../lib/blog";
+
+interface Props {
+  tags: TagCount[];
+  /** 表示中のタグ（タグ別一覧ページで使う） */
+  current?: string;
+}
+
+const { tags, current } = Astro.props;
+---
+
+<nav class="tag-list" aria-label="タグ一覧">
+  <p class="tag-list-title">Tags</p>
+  <ul>
+    {
+      tags.map(({ name }) => (
+        <li>
+          <Tag name={name} current={name === current} />
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .tag-list {
+    padding: 1rem;
+    border: 1px solid var(--color-gray-light);
+  }
+  .tag-list-title {
+    margin: 0 0 0.8rem;
+    font-size: var(--font-size-h1);
+    font-weight: bold;
+    line-height: normal;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

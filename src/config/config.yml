@@ -1045,162 +1045,130 @@ movie:
     description: "目がたくさん"
     url: "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=38&event=123"
     image: "movie-1"
-    tags: ["BGA"]
   - title: "ほとんど無害 - 明智小衣"
     description: "細かいこと言うな"
     url: "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=237&event=123"
     image: "movie-2"
-    tags: ["BGA"]
   - title: "dicaciozneb - icesawder"
     description: "猫にした理由はとくになし"
     url: "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=16&event=126"
     image: "movie-3"
-    tags: ["BGA", "BMP"]
   - title: "Re;Ｃｈａｏｓ - U.N.E."
     description: "フラクタルなどを意識しながらつくりました"
     url: "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=9&event=126"
     image: "movie-4"
-    tags: ["BGA", "BMP"]
   - title: "Betrayer(uet Remix) - rat Remixd by uet"
     description: "morphさんの絵Remix第一弾。uetさんがワンチャンA-1出れるかもということでBGAも急ピッチで作ってみましたが、ふつうに出禁でした。"
     url: "https://pupuly.nekokan.dyndns.info/bms/v/152"
     image: "movie-5"
-    tags: ["BGA", "BMP"]
   - title: "HARDCORE UNDERSTAND - saaa"
     description: "ハードコアと著作拳を完全に理解しました。"
     url: "https://venue.bmssearch.net/bmsshuin2/15"
     image: "movie-6"
-    tags: ["BGA"]
   - title: "Mechanisches Spielzeug kaputt - C4"
     description: "あたしかに"
     url: "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=157&event=127"
     image: "movie-7"
-    tags: ["BGA", "BMP"]
   - title: "Till the end - uytrere+Trerey-U"
     description: "俺は同梱ベリハ譜面をフルコンしたことある男"
     url: "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=134&event=127"
     image: "movie-8"
-    tags: ["BGA", "BMP"]
   - title: "Nビット攪拌SURFIN' - ｼﾞ･ｲﾝﾀｰﾈｯﾂﾛｰ(Kanata.S + Nakaiankow + uet)"
     description: "キャラ絵はNakaiankowさん作"
     url: "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=207&event=127"
     image: "movie-9"
-    tags: ["BGA", "BMP"]
   - title: "JERK FESTIVAL - MITCH DOWNVELL"
     description: "飯テロ"
     url: "http://starkey.ivory.ne.jp/bemusicwest/bmw2/detail/view/1/"
     image: "movie-10"
-    tags: ["BGA", "BMP"]
   - title: "Approach Your Target - Dolphin"
     description: "弾幕ゲーを意識しました。"
     url: "http://k-bms.com/party_pabat/party.jsp?board_num=20&num=4&order=reg&odtype=a"
     image: "movie-11"
-    tags: ["BGA", "BMP"]
   - title: "Chilly (uet Remix) - C4 Remixed by uet"
     description: "morphさんの絵Remix第二段"
     url: "https://beatmaniauet.wixsite.com/kusekorebmspack2020"
     image: "movie-12"
-    tags: ["BGA", "BMP"]
   - title: "RHYTHM-DOME 60 - II-L"
     description: "音合わせにこだわりました。"
     url: "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=387&event=133"
     image: "movie-13"
-    tags: ["BGA", "BMP"]
   - title: "Quadrupolar - 暮狛"
     description: "映像はこのBMSの制作者でもある暮狛さんとの合作"
     url: "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=252&event=133"
     image: "movie-14"
-    tags: ["BGA"]
   - title: "Hallucigenia - Felisica"
     description: ":fox_smile:"
     url: "https://nkiankw.net/kemobeats/"
     image: "movie-15"
-    tags: ["BGA", "BMP"]
   - title: "kika - KeiuO"
     description: "BGA作家から依頼がきました。"
     url: "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=1&event=135"
     image: "movie-16"
-    tags: ["BGA", "BMP"]
   - title: "Spectral Function - Project Nirvana"
     description: "Future UI風を目指しました。"
     url: "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=25&event=137"
     image: "movie-17"
-    tags: ["BGA", "BMP"]
   - title: "Head BONK ache - saaa ft. MC iwata Bros."
     description: "作画枚数がすごいことになりました。"
     url: "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=2&event=137"
     image: "movie-18"
-    tags: ["BGA"]
   - title: "Opera House - Yosk!"
     description: "レトロホラーを意識しました"
     url: "https://9domu46i.com/yuruyuru/phase15.html"
     image: "movie-19"
-    tags: ["BGA", "BMP"]
   - title: "FINE TENSION - TRIAL"
     description: "馬人間"
     url: "https://9domu46i.com/yuruyuru/phase16.html"
     image: "movie-20"
-    tags: ["BGA", "BMP"]
   - title: "Telepathic Funk Machine - MITCH DOWNVELL"
     description: "言うて機械感はそんなにないBGA"
     url: "https://9domu46i.com/yuruyuru/phase16.html"
     image: "movie-21"
-    tags: ["BGA", "BMP"]
   - title: "Rosali - Pinktoe feat.薛南"
     description: "キャラデザってむずいっすね（とくに服装）"
     url: "https://youtu.be/gfz6F0H8fVQ"
     image: "movie-22"
-    tags: ["BGA"]
   - title: "毎夜心 - 大前司 feat.みっちゃん"
     description: "制作当時ボーカルは小二でBGA担当は小十八"
     url: "https://youtu.be/uouJ2e8qhqg"
     image: "movie-23"
-    tags: ["BGA", "BMP"]
   - title: "家物語 - K4Y5"
     description: "家帰ってイエ～イ"
     url: "https://youtu.be/xH6qlUwE_ww"
     image: "movie-24"
-    tags: ["BGA", "BMP"]
   - title: "swafgag - dandeless"
     description: "Y2K的な"
     url: "https://youtu.be/w7MT8VbELIM"
     image: "movie-25"
-    tags: ["BGA", "BMP"]
   - title: "Halation - Nyolfen"
     description: "ハレーションカラーと呼ばれる技法を意識したすね"
     url: "https://youtu.be/zXRAdOYoA-I"
     image: "movie-26"
-    tags: ["BGA", "BMP"]
   - title: "名もなき - 大前 司"
     description: "銹月さん作成オリジナルフォントをふんだんに使いましてよ"
     url: "https://youtu.be/-5pkP1rF1AY"
     image: "movie-27"
-    tags: ["BGA"]
   - title: "crack in the earth - dandeless"
     description: "地 球 こ わ れ る"
     url: "https://youtu.be/kvdELpSJ9co"
     image: "movie-28"
-    tags: ["BGA", "BMP"]
   - title: "全てが砕け溶けたトキ - Eiserne Jungfrau"
     description: "J'étais responsable de la production des BGA."
     url: "https://youtu.be/xpSIaW5_rho"
     image: "movie-29"
-    tags: ["BGA", "BMP"]
   - title: "Unkraut Madchen - 伊草ハルカ(NIKANON)"
     description: "ブルーアーカイブ"
     url: "https://youtu.be/YXkBHJcpr2o"
     image: "movie-30"
-    tags: ["BGA", "BMP"]
   - title: "Blue Lapse - Du Vel Mat Te"
     description: "くすんだ青色を基調とした感じで"
     url: "https://venue.bmssearch.net/bmscoycc/6"
     image: "movie-31"
-    tags: ["BGA", "BMP"]
   - title: "Lightning Stinger - ROKINA"
     description: "キャラの出典は「Electronized Emotion（BGI担当：アカツキユウさん）」"
     url: "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=21&event=149"
     image: "movie-32"
-    tags: ["BGA", "BMP"]
 
 # 音楽
 music:

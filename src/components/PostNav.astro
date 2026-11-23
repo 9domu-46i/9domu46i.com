@@ -1,0 +1,116 @@
+---
+// 記事末尾の前後記事リンク。Previous = 1 つ前に公開された記事 / Next = 1 つ後に公開された記事
+import { postUrl, type Post } from "../lib/blog";
+
+interface Props {
+  previous?: Post;
+  next?: Post;
+}
+
+const { previous, next } = Astro.props;
+---
+
+{
+  (previous || next) && (
+    <nav class="post-nav" aria-label="前後の記事">
+      {previous ? (
+        <a
+          class="post-nav-link post-nav-previous"
+          href={postUrl(previous)}
+          rel="prev"
+        >
+          <span class="post-nav-label">Previous</span>
+          <span class="post-nav-title">{previous.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+      {next ? (
+        <a class="post-nav-link post-nav-next" href={postUrl(next)} rel="next">
+          <span class="post-nav-label">Next</span>
+          <span class="post-nav-title">{next.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+    </nav>
+  )
+}
+
+<style>
+  .post-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem 2rem;
+    margin-top: 1.4rem;
+    /* 上の区切り線（本文の h1 の下線と同じ画像） */
+    &::before {
+      content: "";
+      grid-column: 1 / -1;
+      height: 0.6rem;
+      background-image: var(--h1Bottom);
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+  }
+  .post-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--color-gray-light);
+    border-radius: 0.2rem;
+    color: var(--color-black);
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+  .post-nav-next {
+    text-align: right;
+  }
+  .post-nav-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--color-gray-dark);
+    font-size: var(--font-size-sm);
+    line-height: normal;
+  }
+  .post-nav-next .post-nav-label {
+    justify-content: flex-end;
+  }
+  /* くの字の矢印 */
+  .post-nav-label::before,
+  .post-nav-label::after {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-top: 0.15rem solid currentColor;
+    border-left: 0.15rem solid currentColor;
+  }
+  .post-nav-previous .post-nav-label::before {
+    content: "";
+    transform: rotate(-45deg);
+  }
+  .post-nav-next .post-nav-label::after {
+    content: "";
+    transform: rotate(135deg);
+  }
+  .post-nav-title {
+    font-size: var(--font-size-sm);
+    font-weight: bold;
+    overflow-wrap: anywhere;
+  }
+  @media (any-hover: hover) {
+    .post-nav-link:hover {
+      background-color: rgb(12 12 12 / 4%);
+    }
+  }
+  @media (width < 576px) {
+    .post-nav {
+      grid-template-columns: 1fr;
+    }
+    /* 片方しか無いときの空き枠 */
+    .post-nav > span:empty {
+      display: none;
+    }
+  }
+</style>
