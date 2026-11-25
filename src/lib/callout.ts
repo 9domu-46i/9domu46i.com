@@ -1,7 +1,3 @@
-// コールアウトのアイコンと既定タイトル。
-// markdown の > [!NOTE]（remark-github-alerts、astro.config.mjs）と Callout.astro の両方で使い、見た目をそろえる。
-// アイコンは GitHub Octicons（MIT）。remark-github-alerts の既定と同じもの。
-
 export type CalloutType = "note" | "tip" | "important" | "warning" | "caution";
 
 export const CALLOUT_TITLES: Record<CalloutType, string> = {

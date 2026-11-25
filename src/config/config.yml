@@ -955,6 +955,10 @@ other:
     description: "おそらく史上初の5鍵BMS専門の難易度表です。"
     url: "https://9domu46i.com/5k/index.html"
     image: "other-3"
+  - title: "眼体学会"
+    description: "空読無 白眼が運営しているレーベルです。自分のソロアルバムとかリリースしています。"
+    url: "https://gantaigakkai.9domu46i.com/"
+    image: "other-4"
 
 # Works: Graphic
 graphic:
@@ -962,82 +966,66 @@ graphic:
     description: "morphさんの誕生日企画に参加した作品です。"
     url: "http://lolicore.jp/morph2020/"
     image: "graphic-1"
-    tags: ["Illust", "Jacket"]
   - title: '無名戦16 Album Disk3 "UNLOCKED"'
     description: "初めてコラージュ手法に手を出しました。"
     url: "https://www.dropbox.com/s/aronfkfmcb35lbz/%E7%84%A1%E5%90%8D%E6%88%A616%20Album%20Disk3%20UNLOCKED.zip?dl=0"
     image: "graphic-2"
-    tags: ["Collage", "Jacket"]
   - title: "S.Q.4.D. - 牧野"
     description: "Y2K Aestheticを意識しました。"
     url: "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=351&event=137"
     image: "graphic-3"
-    tags: ["BGI"]
   - title: "SANYの差分置き場"
     description: "猫を意識してデザインしました。"
     url: "https://sanyparo.github.io/sanysabunn/index.html"
     image: "graphic-4"
-    tags: ["Web"]
   - title: "depth meter - Hyparpax"
     description: "morphさんの誕生日企画に参加した作品です。"
     url: "http://morph2022.lolicore.jp/"
     image: "graphic-5"
-    tags: ["Illust", "Jacket"]
   - title: "とむらヰ - Sakamiya feat.葵一花"
     description: "Sakamiyaさんのドープ路線良いっすね"
     url: "https://venue.bmssearch.net/bmstukuru2022/46"
     image: "graphic-6"
-    tags: ["Collage", "BGI"]
   - title: "NEW GENERATION"
     description: "旧第二通常難易度表。サイト改修担当しました。"
     url: "http://rattoto10.jounin.jp/"
     image: "graphic-7"
-    tags: ["Web"]
   - title: "Another B.J.Cup #03:CYBER"
     description: "イベントサイトの扉絵を担当しました。"
     url: "http://starkey.ivory.ne.jp/bjcup/anotherbjc3/top"
     image: "graphic-8"
-    tags: ["Illust"]
   - title: "Motif - Yosk!"
     description: "STAGEFILEを担当しました。BGA制作はYosk!さん自身。"
     url: "https://youtu.be/zIisZsJNjqA"
     image: "graphic-9"
-    tags: ["Collage"]
   - title: "BMS STARTER PACK 2022"
     description: "10年以上ぶりに復活したBMS入門パッケージ企画「BMS STARTER PACK」の特設サイトデザインを担当しました。"
     url: "https://trialgabber.github.io/BMS-Starter-Pack-2022/"
     image: "graphic-10"
-    tags: ["Web"]
   - title: "Gasoline Blood - ですワ"
     description: "BGIを担当しました。野生と機械の融合。"
     url: "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=41&event=142"
     image: "graphic-11"
-    tags: ["Collage", "BGI"]
   - title: "GENRE-SHUFFLE 4"
     description: "BMSイベント「GENRE-SHUFFLE 4」のイベントサイト制作を担当しました。"
     url: "https://nasashiki.web.fc2.com/genre-shuffle-4/"
     image: "graphic-12"
-    tags: ["Web"]
   - title: "ブレビマン"
     description: "ブレイクビーツで戦うシューティングゲーム「ブレビマン」のタイトルロゴ、一部敵キャラのグラフィックデザインを担当しました。"
     url: "https://www.wakuwakugames.com/brebeman"
     image: "graphic-13"
-    tags: ["Game Design"]
   - title: "Singularity - 大前 司"
     description: "大前 司さんによるEP「Singularity」のジャケットを担当しました。本当はXFD動画もつくったんで動画ゾーンにも載せようか迷ったのですが、いったんここにのみ掲載します。"
     url: "https://tsukasa-ohmae.booth.pm/items/7330242"
     image: "graphic-14"
-    tags: ["Jacket"]
   - title: "GroundbreakinG 2025 BOF21 COMPILATION ALBUM"
     description: "空読無 白眼がスタッフとして参加しているネットレーベル「GroundbreakinG」の2025年度プロジェクトにてジャケットを担当しました。壁紙も販売されています。"
     url: "https://gdbg.tv/release/2025"
     image: "graphic-15"
-    tags: ["Jacket"]
   - title: "STERRENBEELD ZOEKER"
     description: "BMSパッケージ企画「STERRENBEELD ZOEKER」のサイト制作を担当しました。トップページのキャラ作画：殲ちゃんさん、蒼流リダさん"
     url: "https://sterrenbeeld-zoeker.neocities.org/"
     image: "graphic-16"
-    tags: ["Web"]
 
 # Works: Movie
 movie:

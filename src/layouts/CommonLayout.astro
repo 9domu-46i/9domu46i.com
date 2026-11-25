@@ -11,22 +11,23 @@ import h2BeforeMetadata from "../img/h2-before.svg";
 
 interface Props {
   siteType: string;
-  /** ヘッダーで選択状態にするページ名。title 未指定時は <title> にも使う */
   page: string;
-  /** <title> 用（ブログ記事など、page と別のタイトルにしたいとき） */
   title?: string;
   description?: string;
-  /** OGP 画像（画像 import か URL パス）。未指定ならサイト共通のもの */
   image?: ImageMetadata | string;
 }
 
-const { siteType, page, title, description = "公式サイトです。", image } =
-  Astro.props;
+const {
+  siteType,
+  page,
+  title,
+  description = "公式サイトです。",
+  image,
+} = Astro.props;
 const isIndex = page == "Index";
 const siteName = "空読無白眼資料館";
 const pageTitle = title ?? (isIndex ? undefined : page);
-const ogImageSrc =
-  typeof image === "string" ? image : (image ?? summmary).src;
+const ogImageSrc = typeof image === "string" ? image : (image ?? summmary).src;
 const ogImage = new URL(ogImageSrc, Astro.site).href;
 const ogUrl = new URL(Astro.url.pathname, Astro.site).href;
 const h1Bottom = await getImage({ src: h1BottomMetadata, format: "svg" });
@@ -173,13 +174,6 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
       width: 1.6rem;
       margin-right: 0.3rem;
     }
-
-    /* ---------- カード一覧のグリッド（BmsItem / LinkCard 共通） ---------- */
-    /*
-     * 最大列数で割った幅 と 最小幅 の大きい方を列の最小幅にする。
-     * → 広い画面では最大列数で止まり、狭まると最小幅を割らないよう列が減っていく。
-     * 列数は .card-grid-3col / .card-grid-5col で指定する。
-     */
     .card-grid {
       --gap: 2rem;
       --max-cols: 3;
@@ -205,10 +199,6 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
       --max-cols: 5;
       --min-col: 20rem;
     }
-    /*
-     * LinkCard を並べるときは、黒帯の高さをそろえる subgrid 用の行設定にする
-     * （詳細は LinkCard.astro のコメント参照）。行間は LinkCard の margin-bottom で空ける。
-     */
     .card-grid:has(> .link-card) {
       grid-auto-rows: min-content auto;
       row-gap: 0;

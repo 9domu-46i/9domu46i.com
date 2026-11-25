@@ -1,4 +1,3 @@
-// /og/<slug>.jpg : サマリー画像（image）が未指定の記事の OG 画像をビルド時に生成する
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getPosts, type Post } from "../../lib/blog";
 import { renderOgImage } from "../../lib/og";

@@ -10,7 +10,6 @@ const pages = ["Index", "About", "Products", "Works", "Blog"];
 
 <header class="site-header">
   <img class="header-logo" src={logo.src} alt="空読無白眼資料館" />
-  <!-- 幅 950px 以下で表示されるハンバーガーボタン -->
   <button
     class="header-menu-button"
     type="button"
@@ -58,14 +57,12 @@ const pages = ["Index", "About", "Products", "Works", "Blog"];
   .header-menu-button {
     display: none;
   }
-  /* ハンバーガーに切り替わる直前の幅でもナビが 1 行に収まるよう、間隔を詰める */
   @media (width <= 1200px) {
     nav {
       gap: 3.2rem;
     }
   }
 
-  /* ---------- 幅 950px 以下: ハンバーガーメニュー ---------- */
   @media (width <= 950px) {
     .site-header {
       padding: 1.8rem 2rem;
@@ -76,7 +73,6 @@ const pages = ["Index", "About", "Products", "Works", "Blog"];
       height: auto;
     }
 
-    /* 三本線（span が真ん中の線、::before / ::after が上下の線）。開くと × になる */
     .header-menu-button {
       display: grid;
       place-items: center;
@@ -125,7 +121,6 @@ const pages = ["Index", "About", "Products", "Works", "Blog"];
       }
     }
 
-    /* メニューはヘッダーの下に縦に開く */
     nav {
       position: absolute;
       top: 100%;
@@ -150,7 +145,9 @@ const pages = ["Index", "About", "Products", "Works", "Blog"];
 
 <script>
   const header = document.querySelector<HTMLElement>(".site-header");
-  const button = header?.querySelector<HTMLButtonElement>(".header-menu-button");
+  const button = header?.querySelector<HTMLButtonElement>(
+    ".header-menu-button",
+  );
   const nav = header?.querySelector<HTMLElement>("nav");
 
   if (header && button && nav) {
@@ -162,17 +159,14 @@ const pages = ["Index", "About", "Products", "Works", "Blog"];
 
     button.addEventListener("click", () => setOpen(!isOpen()));
 
-    // リンクを押したら閉じる（同じページ内リンクでも閉じるように）
     nav.addEventListener("click", (event) => {
       if ((event.target as Element).closest("a")) setOpen(false);
     });
 
-    // メニューの外を押したら閉じる
     document.addEventListener("click", (event) => {
       if (isOpen() && !header.contains(event.target as Node)) setOpen(false);
     });
 
-    // Esc で閉じてボタンにフォーカスを戻す
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && isOpen()) {
         setOpen(false);
@@ -180,7 +174,6 @@ const pages = ["Index", "About", "Products", "Works", "Blog"];
       }
     });
 
-    // 幅が 950px を超えたら（通常のナビに戻ったら）閉じておく
     matchMedia("(width > 950px)").addEventListener("change", (event) => {
       if (event.matches) setOpen(false);
     });

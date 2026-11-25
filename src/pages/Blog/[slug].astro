@@ -1,5 +1,4 @@
 ---
-// /Blog/<slug> : 記事ページ
 import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 import "../../styles/callout.css";
@@ -7,12 +6,7 @@ import BlogLayout from "../../layouts/BlogLayout.astro";
 import ArticleTitle from "../../components/ArticleTitle.astro";
 import PostNav from "../../components/PostNav.astro";
 import Tag from "../../components/Tag.astro";
-import {
-  formatDate,
-  getPosts,
-  summaryImage,
-  type Post,
-} from "../../lib/blog";
+import { formatDate, getPosts, summaryImage, type Post } from "../../lib/blog";
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts(); // 新しい順
@@ -24,9 +18,7 @@ export const getStaticPaths = (async () => {
 
 interface Props {
   post: Post;
-  /** 1 つ前に公開された記事 */
   previous?: Post;
-  /** 1 つ後に公開された記事 */
   next?: Post;
 }
 
@@ -88,8 +80,6 @@ const { Content } = await render(post);
     font-size: var(--font-size-sm);
   }
 
-  /* ---------- 本文（markdown から生成される要素なので :global で当てる） ---------- */
-  /* コールアウトの中は src/styles/callout.css に任せるので、段落・コードは :not(.markdown-alert *) で除外 */
   .post-body {
     margin-top: 1.4rem;
     overflow-wrap: anywhere;
@@ -153,9 +143,6 @@ const { Content } = await render(post);
     }
   }
 
-  /* コールアウト（> [!NOTE] 等）のスタイルは src/styles/callout.css */
-
-  /* ---------- リンクカード（remark-link-card-plus） ---------- */
   .post-body :global(.remark-link-card-plus__container) {
     margin: 1.4rem 0;
   }
@@ -173,7 +160,6 @@ const { Content } = await render(post);
     background-color: rgb(12 12 12 / 10%);
   }
   .post-body :global(.remark-link-card-plus__thumbnail) {
-    /* 広い画面では 25.6rem、狭い画面ではカード幅の 40% */
     flex: 0 0 min(25.6rem, 40%);
     aspect-ratio: 1200 / 630;
   }
@@ -223,7 +209,6 @@ const { Content } = await render(post);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  /* 狭い画面でも横並びのまま。画像を細くし、余白を詰めて文字の幅を確保する */
   @media (width < 576px) {
     .post-body :global(.remark-link-card-plus__main) {
       padding: 1rem 1.2rem;

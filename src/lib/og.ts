@@ -1,6 +1,3 @@
-// ブログ記事の OG 画像（サマリー画像）をビルド時に生成する。
-// 背景: src/img/fv.png の一部を切り抜き / 文字: satori で SVG 化 → sharp で合成して JPEG にする。
-// （背景のざらついた質感で PNG だと 1 枚 900KB 程度になるため JPEG）
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import satori from "satori";
@@ -9,15 +6,12 @@ import sharp from "sharp";
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 
-/** fv.png（1920×1080）から切り抜く位置。等倍で OG_WIDTH × OG_HEIGHT を切り出す */
 const CROP = { left: 300, top: 0 };
 
 const PADDING_X = 56;
 const PADDING_TOP = 48;
-/** 右上の象・傘のイラストに文字がかからない幅 */
 const TEXT_MAX_WIDTH = 840;
 
-// ビルド中に何度も読まないよう、最初の 1 回だけ読み込む
 let assets: Promise<{ font: Buffer; background: Buffer }> | undefined;
 
 function loadAssets() {
@@ -35,7 +29,6 @@ function loadAssets() {
   return assets;
 }
 
-/** タイトルの長さに応じて文字サイズを下げる */
 function fontSizeFor(title: string): number {
   const length = [...title].length;
   if (length <= 14) return 64;

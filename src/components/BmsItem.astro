@@ -26,7 +26,6 @@ export interface Bms {
   levels?: BmsLevel[];
   preview?: { youtube: string }[];
   dlUrl?: string;
-  /** BGA差分の場合の本体（音源パッケージ）配布先 */
   mainDlUrl?: string;
   image?: string;
 }
@@ -37,7 +36,6 @@ interface Props {
 
 const { bms } = Astro.props;
 
-// src/img/products 内の画像を拡張子に関係なくファイル名で引けるようにする
 const images = import.meta.glob<{ default: ImageMetadata }>(
   "../img/products/*.{jpg,jpeg,png,webp,gif}",
   { eager: true },
@@ -47,7 +45,6 @@ const imageEntry = Object.entries(images).find(
 );
 const image = imageEntry?.[1].default;
 
-// 同じtypeのlevelをまとめる（登場順を維持）
 const levelGroups = (bms.levels ?? []).reduce<Map<number, BmsLevel["level"][]>>(
   (groups, { type, level }) => {
     groups.set(type, [...(groups.get(type) ?? []), level]);
@@ -243,7 +240,6 @@ const hasSubArtist = (bms.subArtist?.length ?? 0) > 0;
     margin: 0;
   }
 
-  /* ---------- カード ---------- */
   .bms-card {
     position: relative;
     display: block;
@@ -297,7 +293,6 @@ const hasSubArtist = (bms.subArtist?.length ?? 0) > 0;
     transform: translate(0.3rem, -0.3rem);
   }
 
-  /* ---------- ダイアログ ---------- */
   .bms-dialog {
     width: min(85.2rem, 100% - 4rem);
     height: min(93.3rem, 100% - 4rem);

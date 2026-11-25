@@ -1,6 +1,4 @@
 ---
-// ブログのページ共通レイアウト（中央に本文、tags を渡すと左にタグ一覧）。
-// 一覧ページはタグ一覧あり、記事ページはタグ一覧なしで使う。
 import type { ImageMetadata } from "astro";
 import CommonLayout from "./CommonLayout.astro";
 import TagList from "../components/TagList.astro";
@@ -11,9 +9,7 @@ interface Props {
   title?: string;
   description?: string;
   image?: ImageMetadata | string;
-  /** 左のタグ一覧に出すタグ。省略するとタグ一覧を出さない */
   tags?: TagCount[];
-  /** タグ別一覧のときのタグ名（タグ一覧で選択状態にする） */
   currentTag?: string;
 }
 
@@ -51,13 +47,6 @@ const {
 </CommonLayout>
 
 <style>
-  /*
-   * 広い画面: [タグ 25.6rem] [本文 81.2rem] [空き 25.6rem] の 3 列で、本文を画面中央に置く
-   *   （gap 込みでちょうど main > section の最大幅 136.6rem になる）
-   * 中くらい: 右の空き列をなくして [タグ] [本文] を中央寄せ
-   * 狭い画面: 1 列にして、タグは本文の下に回す
-   * タグ一覧なし（記事ページ）: どの幅でも本文 1 列を中央に置く
-   */
   .blog-layout {
     --side-width: 25.6rem;
     display: grid;

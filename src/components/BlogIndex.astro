@@ -1,5 +1,4 @@
 ---
-// ブログ一覧ページの中身。全記事一覧・タグ別一覧のどちらもこれを使う。
 import BlogLayout from "../layouts/BlogLayout.astro";
 import ArticleTitle from "./ArticleTitle.astro";
 import PostList from "./PostList.astro";
@@ -9,7 +8,6 @@ import type { Pagination as PaginationData, TagCount } from "../lib/blog";
 interface Props {
   pagination: PaginationData;
   tags: TagCount[];
-  /** タグ別一覧のときのタグ名 */
   tag?: string;
 }
 
@@ -26,6 +24,12 @@ const title = titleParts.length ? `Blog - ${titleParts.join(" ")}` : undefined;
 <BlogLayout title={title} tags={tags} currentTag={tag}>
   <ArticleTitle text="Blog" />
   {tag && <h1>#{tag} の記事</h1>}
-  {posts.length > 0 ? <PostList posts={posts} /> : <p>記事はまだありません。</p>}
+  {
+    posts.length > 0 ? (
+      <PostList posts={posts} />
+    ) : (
+      <p>記事はまだありません。</p>
+    )
+  }
   <Pagination current={current} last={last} base={base} />
 </BlogLayout>

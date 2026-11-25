@@ -40,7 +40,6 @@ const { posts } = Astro.props;
             <time datetime={post.data.date.toISOString()}>
               {formatDate(post.data.date)}
             </time>
-            {/* ::after をカード全体に広げて、カードのどこを押しても記事へ飛ぶ */}
             <h2 class="post-card-title">
               <a href={postUrl(post)}>{post.data.title}</a>
             </h2>
@@ -88,7 +87,6 @@ const { posts } = Astro.props;
     height: 100%;
     aspect-ratio: 1200 / 630;
     object-fit: cover;
-    /* カードが縦に伸びて左右が切れても、生成画像の左上のタイトルは残るように */
     object-position: left top;
   }
   .post-card-body {
@@ -121,7 +119,6 @@ const { posts } = Astro.props;
     }
   }
   .post-card-tags {
-    /* カード全体リンク（::after）より上に出してタグを押せるようにする */
     position: relative;
     z-index: 1;
     display: flex;
@@ -146,7 +143,6 @@ const { posts } = Astro.props;
       display: block;
       width: 1.4rem;
       height: 1.4rem;
-      /* arrow.svg は白塗りなので、マスクにして黒で塗る */
       background-color: var(--color-black);
       mask: var(--arrow) center / contain no-repeat;
       transition: transform 0.3s;

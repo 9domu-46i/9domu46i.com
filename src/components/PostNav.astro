@@ -1,5 +1,4 @@
 ---
-// 記事末尾の前後記事リンク。Previous = 1 つ前に公開された記事 / Next = 1 つ後に公開された記事
 import { postUrl, type Post } from "../lib/blog";
 
 interface Props {
@@ -43,7 +42,6 @@ const { previous, next } = Astro.props;
     grid-template-columns: 1fr 1fr;
     gap: 1.4rem 2rem;
     margin-top: 1.4rem;
-    /* 上の区切り線（本文の h1 の下線と同じ画像） */
     &::before {
       content: "";
       grid-column: 1 / -1;
@@ -78,7 +76,6 @@ const { previous, next } = Astro.props;
   .post-nav-next .post-nav-label {
     justify-content: flex-end;
   }
-  /* くの字の矢印 */
   .post-nav-label::before,
   .post-nav-label::after {
     width: 0.7rem;
@@ -108,7 +105,6 @@ const { previous, next } = Astro.props;
     .post-nav {
       grid-template-columns: 1fr;
     }
-    /* 片方しか無いときの空き枠 */
     .post-nav > span:empty {
       display: none;
     }
