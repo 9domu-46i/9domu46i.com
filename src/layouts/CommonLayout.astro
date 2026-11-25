@@ -303,4 +303,54 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+
+  @view-transition {
+    navigation: auto;
+  }
+  .site-header {
+    view-transition-name: site-header;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  ::view-transition-old(root) {
+    animation: vt-page-out 0.24s both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-page-in 0.42s 0.12s both;
+  }
+  ::view-transition-new(site-header):only-child {
+    animation: vt-header-in 0.36s 0.12s both;
+  }
+  ::view-transition-old(site-header):only-child {
+    animation: vt-page-out 0.24s both;
+  }
+  @keyframes vt-page-out {
+    to {
+      opacity: 0;
+      transform: translate(-0.6rem, 0.3rem) rotate(-0.3deg);
+      filter: contrast(1.8) brightness(1.1);
+    }
+  }
+  @keyframes vt-page-in {
+    from {
+      opacity: 0;
+      transform: translate(0.6rem, 0.9rem) rotate(0.4deg);
+      filter: contrast(1.8) brightness(0.9);
+    }
+  }
+  @keyframes vt-header-in {
+    from {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
 </style>

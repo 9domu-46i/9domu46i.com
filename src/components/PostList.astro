@@ -2,7 +2,13 @@
 import { Image } from "astro:assets";
 import arrow from "../img/arrow.svg";
 import Tag from "./Tag.astro";
-import { formatDate, generatedImageUrl, postUrl, type Post } from "../lib/blog";
+import {
+  formatDate,
+  generatedImageUrl,
+  postTransitionName,
+  postUrl,
+  type Post,
+} from "../lib/blog";
 import { OG_HEIGHT, OG_WIDTH } from "../lib/og";
 
 interface Props {
@@ -16,7 +22,10 @@ const { posts } = Astro.props;
   {
     posts.map((post) => (
       <li>
-        <article class="post-card outline-box">
+        <article
+          class="post-card outline-box"
+          style={{ "view-transition-name": postTransitionName(post) }}
+        >
           <div class="post-card-thumb">
             {post.data.image ? (
               <Image

@@ -41,6 +41,10 @@ export function postUrl(post: Post): string {
   return `${BLOG_BASE}/${post.id}`;
 }
 
+export function postTransitionName(post: Post): string {
+  return `post-${post.id.replace(/[^\p{L}\p{N}_-]/gu, "_")}`;
+}
+
 export function summaryImage(post: Post): ImageMetadata | string {
   return post.data.image ?? generatedImageUrl(post);
 }

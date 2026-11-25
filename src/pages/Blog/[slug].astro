@@ -6,7 +6,13 @@ import BlogLayout from "../../layouts/BlogLayout.astro";
 import ArticleTitle from "../../components/ArticleTitle.astro";
 import PostNav from "../../components/PostNav.astro";
 import Tag from "../../components/Tag.astro";
-import { formatDate, getPosts, summaryImage, type Post } from "../../lib/blog";
+import {
+  formatDate,
+  getPosts,
+  postTransitionName,
+  summaryImage,
+  type Post,
+} from "../../lib/blog";
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts(); // 新しい順
@@ -34,7 +40,7 @@ const { Content } = await render(post);
   image={summaryImage(post)}
 >
   <article class="post">
-    <ArticleTitle text={title} />
+    <ArticleTitle text={title} transitionName={postTransitionName(post)} />
     {
       tags.length > 0 && (
         <ul class="post-tags tag-row">

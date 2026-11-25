@@ -22,7 +22,7 @@ const title = titleParts.length ? `Blog - ${titleParts.join(" ")}` : undefined;
 ---
 
 <BlogLayout title={title} tags={tags} currentTag={tag}>
-  <ArticleTitle text="Blog" />
+  <ArticleTitle text="Blog" transitionName="blog-title" />
   {tag && <h1>#{tag} の記事</h1>}
   {
     posts.length > 0 ? (

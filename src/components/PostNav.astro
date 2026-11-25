@@ -1,5 +1,5 @@
 ---
-import { postUrl, type Post } from "../lib/blog";
+import { postTransitionName, postUrl, type Post } from "../lib/blog";
 
 interface Props {
   previous?: Post;
@@ -17,6 +17,7 @@ const { previous, next } = Astro.props;
           class="post-nav-link post-nav-previous outline-box"
           href={postUrl(previous)}
           rel="prev"
+          style={{ "view-transition-name": postTransitionName(previous) }}
         >
           <span class="post-nav-label text-meta">Previous</span>
           <span class="post-nav-title">{previous.data.title}</span>
@@ -29,6 +30,7 @@ const { previous, next } = Astro.props;
           class="post-nav-link post-nav-next outline-box"
           href={postUrl(next)}
           rel="next"
+          style={{ "view-transition-name": postTransitionName(next) }}
         >
           <span class="post-nav-label text-meta">Next</span>
           <span class="post-nav-title">{next.data.title}</span>
