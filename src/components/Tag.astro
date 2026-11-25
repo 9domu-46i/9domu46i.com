@@ -17,7 +17,6 @@ const { name, current = false } = Astro.props;
   .tag {
     display: inline-block;
     padding: 0 1rem;
-    border: 1px solid var(--color-black);
     background-color: var(--color-black);
     border-radius: 0.2rem;
     color: var(--color-white);
@@ -30,10 +29,5 @@ const { name, current = false } = Astro.props;
   .tag[aria-current="page"] {
     background-color: var(--color-white);
     color: var(--color-black);
-  }
-  @media (any-hover: hover) {
-    .tag:hover {
-      opacity: 0.7;
-    }
   }
 </style>

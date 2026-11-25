@@ -279,9 +279,11 @@ const hasSubArtist = (bms.subArtist?.length ?? 0) > 0;
       transition: transform 0.2s;
     }
   }
-  .bms-dialog-close:hover svg,
-  .bms-dialog-close:focus-visible svg {
-    transform: scale(1.2);
+  @media (any-hover: hover) {
+    .bms-dialog-close:hover svg,
+    .bms-dialog-close:focus-visible svg {
+      transform: scale(1.2);
+    }
   }
   .bms-levels {
     margin-top: 1.2rem;
@@ -320,16 +322,12 @@ const hasSubArtist = (bms.subArtist?.length ?? 0) > 0;
     display: block;
     min-width: 15rem;
     padding: 0.6rem 2rem;
-    border-radius: 0.4rem;
+    border-radius: 0.2rem;
     background-color: var(--color-black);
     color: var(--color-white);
     font-weight: bold;
     text-align: center;
     text-decoration: none;
     transition: opacity 0.3s;
-  }
-  .bms-download:hover,
-  .bms-download:focus-visible {
-    opacity: 0.8;
   }
 </style>

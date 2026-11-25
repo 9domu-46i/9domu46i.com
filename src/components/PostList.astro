@@ -136,11 +136,13 @@ const { posts } = Astro.props;
       transition: transform 0.3s;
     }
   }
-  .post-card:hover,
-  .post-card:has(.post-card-title a:focus-visible) {
-    background-color: var(--color-hover);
-    .post-card-read::after {
-      transform: translate(0.3rem, -0.3rem);
+  @media (any-hover: hover) {
+    .post-card:hover,
+    .post-card:has(.post-card-title a:focus-visible) {
+      background-color: var(--color-hover);
+      .post-card-read::after {
+        transform: translate(0.3rem, -0.3rem);
+      }
     }
   }
 

@@ -8,6 +8,7 @@ import Footer from "../components/Footer.astro";
 import summary from "../img/fv.png";
 import h1BottomMetadata from "../img/h1-bottom.svg";
 import h2BeforeMetadata from "../img/h2-before.svg";
+import aBg from "../img/a-bg.gif";
 import { SITE_NAME as siteName, TWITTER_HANDLE } from "../config/site";
 
 interface Props {
@@ -75,6 +76,7 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
   define:vars={{
     h1Bottom: `url(${h1Bottom.src})`,
     h2Before: `url(${h2Before.src})`,
+    aBg: `url(${aBg.src})`,
   }}
 >
   :root {
@@ -89,7 +91,6 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
     --color-white: #fcfaf2;
     --color-gray-light: #d9d9d9;
     --color-gray-dark: #737373;
-    --color-a: #28278d;
     --color-overlay: rgb(12 12 12 / 70%);
     --color-hover: rgb(12 12 12 / 10%);
   }
@@ -119,6 +120,18 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
     word-break: normal;
     background-color: var(--color-white);
   }
+  a:not(
+      .link-card,
+      .lyt-playbtn,
+      .post-card a,
+      .remark-link-card-plus__card,
+      .post-nav-link
+    ):hover {
+    color: var(--color-white);
+    background-image: var(--aBg);
+    background-size: auto 100%;
+    background-repeat: repeat;
+  }
   main {
     min-height: 100vh;
   }
@@ -131,7 +144,6 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
   section {
     margin: 1.4rem 0;
     a {
-      color: var(--color-a);
       text-decoration: underline;
     }
   }
