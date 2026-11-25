@@ -1,15 +1,16 @@
 ---
 import logo from "../img/header_logo.svg";
+import { PAGES, SITE_NAME } from "../config/site";
+
 interface Props {
   currentPage: string;
 }
 
 const { currentPage } = Astro.props;
-const pages = ["Index", "About", "Products", "Works", "Blog"];
 ---
 
 <header class="site-header">
-  <img class="header-logo" src={logo.src} alt="空読無白眼資料館" />
+  <img class="header-logo" src={logo.src} alt={SITE_NAME} />
   <button
     class="header-menu-button"
     type="button"
@@ -21,12 +22,12 @@ const pages = ["Index", "About", "Products", "Works", "Blog"];
   </button>
   <nav id="header-nav">
     {
-      pages.map((pagesItem) => (
+      PAGES.map(({ name, href }) => (
         <a
-          href={pagesItem == "Index" ? "/" : `/${pagesItem}`}
-          class={currentPage == pagesItem ? "header-selected" : ""}
+          href={href}
+          class={currentPage === name ? "header-selected" : ""}
         >
-          {pagesItem}
+          {name}
         </a>
       ))
     }

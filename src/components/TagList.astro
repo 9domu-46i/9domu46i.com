@@ -12,7 +12,7 @@ const { tags, current } = Astro.props;
 
 <nav class="tag-list" aria-label="タグ一覧">
   <p class="tag-list-title">Tags</p>
-  <ul>
+  <ul class="tag-row">
     {
       tags.map(({ name }) => (
         <li>
@@ -27,19 +27,12 @@ const { tags, current } = Astro.props;
   .tag-list {
     padding: 1rem;
     border: 1px solid var(--color-gray-light);
+    border-radius: 0.2rem;
   }
   .tag-list-title {
     margin: 0 0 0.8rem;
     font-size: var(--font-size-h1);
     font-weight: bold;
     line-height: normal;
-  }
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 </style>

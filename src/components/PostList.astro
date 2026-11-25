@@ -16,7 +16,7 @@ const { posts } = Astro.props;
   {
     posts.map((post) => (
       <li>
-        <article class="post-card">
+        <article class="post-card outline-box">
           <div class="post-card-thumb">
             {post.data.image ? (
               <Image
@@ -37,14 +37,14 @@ const { posts } = Astro.props;
             )}
           </div>
           <div class="post-card-body">
-            <time datetime={post.data.date.toISOString()}>
+            <time class="text-meta" datetime={post.data.date.toISOString()}>
               {formatDate(post.data.date)}
             </time>
             <h2 class="post-card-title">
               <a href={postUrl(post)}>{post.data.title}</a>
             </h2>
             {post.data.tags.length > 0 && (
-              <ul class="post-card-tags">
+              <ul class="post-card-tags tag-row">
                 {post.data.tags.map((tag) => (
                   <li>
                     <Tag name={tag} />
@@ -67,8 +67,6 @@ const { posts } = Astro.props;
     display: grid;
     gap: 1.4rem;
     margin: 1.4rem 0 0;
-    padding: 0;
-    list-style: none;
   }
 
   .post-card {
@@ -77,9 +75,6 @@ const { posts } = Astro.props;
     grid-template-columns: 25.6rem 1fr;
     width: 100%;
     overflow: hidden;
-    border: 1px solid var(--color-gray-light);
-    border-radius: 0.2rem;
-    transition: background-color 0.2s;
   }
   .post-card-image {
     display: block;
@@ -97,8 +92,6 @@ const { posts } = Astro.props;
     padding: 2rem 6rem 3.2rem 2rem;
   }
   time {
-    color: var(--color-gray-dark);
-    font-size: var(--font-size-sm);
     line-height: normal;
   }
   .post-card-title {
@@ -121,12 +114,7 @@ const { posts } = Astro.props;
   .post-card-tags {
     position: relative;
     z-index: 1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 1.2rem 0 0;
-    padding: 0;
-    list-style: none;
+    margin-top: 1.2rem;
   }
   .post-card-read {
     position: absolute;
@@ -150,7 +138,7 @@ const { posts } = Astro.props;
   }
   .post-card:hover,
   .post-card:has(.post-card-title a:focus-visible) {
-    background-color: rgb(12 12 12 / 10%);
+    background-color: var(--color-hover);
     .post-card-read::after {
       transform: translate(0.3rem, -0.3rem);
     }

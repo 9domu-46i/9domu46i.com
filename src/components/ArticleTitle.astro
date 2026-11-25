@@ -15,7 +15,7 @@ const { text } = Astro.props;
 <div class="article-title">{text}</div>
 <style define:vars={{ articleImage: `url(${articleTitleImg.src})` }}>
   .article-title {
-    width: min(100%, 81.2rem);
+    width: min(100%, var(--width-article));
     padding: 1rem 1.4rem;
     background-image: var(--articleImage);
     color: var(--color-white);

@@ -5,9 +5,10 @@ import type { ImageMetadata } from "astro";
 import { SEO } from "astro-seo";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import summmary from "../img/fv.png";
+import summary from "../img/fv.png";
 import h1BottomMetadata from "../img/h1-bottom.svg";
 import h2BeforeMetadata from "../img/h2-before.svg";
+import { SITE_NAME as siteName, TWITTER_HANDLE } from "../config/site";
 
 interface Props {
   siteType: string;
@@ -24,10 +25,9 @@ const {
   description = "公式サイトです。",
   image,
 } = Astro.props;
-const isIndex = page == "Index";
-const siteName = "空読無白眼資料館";
+const isIndex = page === "Index";
 const pageTitle = title ?? (isIndex ? undefined : page);
-const ogImageSrc = typeof image === "string" ? image : (image ?? summmary).src;
+const ogImageSrc = typeof image === "string" ? image : (image ?? summary).src;
 const ogImage = new URL(ogImageSrc, Astro.site).href;
 const ogUrl = new URL(Astro.url.pathname, Astro.site).href;
 const h1Bottom = await getImage({ src: h1BottomMetadata, format: "svg" });
@@ -38,7 +38,6 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     <SEO
@@ -55,7 +54,7 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
         },
       }}
       twitter={{
-        site: "@9domu_46i",
+        site: TWITTER_HANDLE,
         card: "summary_large_image",
         description: description,
       }}
@@ -69,139 +68,227 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
     {isIndex ? "" : <Header currentPage={page} />}
     <slot />
     <Footer />
-  </body><style
-    is:global
-    define:vars={{
-      h1Bottom: `url(${h1Bottom.src})`,
-      h2Before: `url(${h2Before.src})`,
-    }}
-  >
-    :root {
-      --font-size-p: 1.6rem;
-      --font-size-article-title: 4rem;
-      --font-size-h1: 2.4rem;
-      --font-size-h2: 2rem;
-      --font-size-sm: 1.2rem;
-      --width-article: 81.2rem;
-      --width-works: 136.6rem;
-      --color-black: #0c0c0c;
-      --color-white: #fcfaf2;
-      --color-gray-light: #d9d9d9;
-      --color-gray-dark: #737373;
-      --color-a: #28278d;
-    }
-    html {
-      font-size: 62.5%;
-      scrollbar-color: var(--color-white) var(--color-black);
-    }
-    ::-webkit-scrollbar {
-      width: 1.2rem;
-      height: 1.2rem;
-    }
-    ::-webkit-scrollbar-track {
-      background-color: var(--color-black);
-    }
-    ::-webkit-scrollbar-thumb {
-      background-color: var(--color-white);
-      border: 0.3rem solid var(--color-black);
-    }
-    body {
-      margin: 0;
-      box-sizing: border-box;
-      font-family:
-        var(--font-mobo), "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo,
-        sans-serif;
-      font-size: var(--font-size-p);
-      font-style: normal;
-      font-weight: normal;
-      line-height: 1.6;
-      word-break: normal;
-      background-color: var(--color-white);
-    }
-    main {
-      min-height: 100vh;
-    }
-    main:not(.index-main) {
-      /* 狭い画面で中身が画面端に貼り付かないように */
-      padding-inline: 2rem;
-      margin-top: 12rem;
-      margin-bottom: 5.5rem;
-    }
-    section {
-      margin: 1.4rem 0;
-      a {
-        color: var(--color-a);
-        text-decoration: underline;
-      }
-    }
-    main > section {
-      width: min(100%, 136.6rem);
-      margin-inline: auto;
-    }
-    article {
-      width: min(100%, var(--width-article));
-      margin-inline: auto;
-    }
-    h1 {
-      font-weight: bold;
-      font-size: var(--font-size-h1);
-      width: min(100%, 136.6rem);
-      padding: 1.4rem 0;
-      margin: 1.4rem 0;
-      position: relative;
-      line-height: normal;
-    }
-    h1::before {
-      display: block;
-      content: "";
-      background-image: var(--h1Bottom);
-      background-repeat: no-repeat;
-      background-size: cover;
-      position: absolute;
-      bottom: 0;
-      width: 100%;
-      height: 0.6rem;
-    }
-    h2 {
-      font-size: var(--font-size-h2);
-      font-weight: bold;
-      line-height: normal;
-      margin: 1.4rem 0;
-    }
-    h2::before {
-      content: var(--h2Before);
-      display: inline-block;
-      width: 1.6rem;
-      margin-right: 0.3rem;
-    }
-    .card-grid {
-      --gap: 2rem;
-      --max-cols: 3;
-      --min-col: 28rem;
-      display: grid;
-      gap: var(--gap);
-      grid-template-columns: repeat(
-        auto-fill,
-        minmax(
-          max(
-            var(--min-col),
-            (100% - (var(--max-cols) - 1) * var(--gap)) / var(--max-cols)
-          ),
-          1fr
-        )
-      );
-    }
-    .card-grid-3col {
-      --max-cols: 3;
-      --min-col: 28rem;
-    }
-    .card-grid-5col {
-      --max-cols: 5;
-      --min-col: 20rem;
-    }
-    .card-grid:has(> .link-card) {
-      grid-auto-rows: min-content auto;
-      row-gap: 0;
-    }
-  </style>
+  </body>
 </html>
+<style
+  is:global
+  define:vars={{
+    h1Bottom: `url(${h1Bottom.src})`,
+    h2Before: `url(${h2Before.src})`,
+  }}
+>
+  :root {
+    --font-size-p: 1.6rem;
+    --font-size-article-title: 4rem;
+    --font-size-h1: 2.4rem;
+    --font-size-h2: 2rem;
+    --font-size-sm: 1.2rem;
+    --width-article: 81.2rem;
+    --width-works: 136.6rem;
+    --color-black: #0c0c0c;
+    --color-white: #fcfaf2;
+    --color-gray-light: #d9d9d9;
+    --color-gray-dark: #737373;
+    --color-a: #28278d;
+    --color-overlay: rgb(12 12 12 / 70%);
+    --color-hover: rgb(12 12 12 / 10%);
+  }
+  html {
+    font-size: 62.5%;
+    scrollbar-color: var(--color-white) var(--color-black);
+  }
+  ::-webkit-scrollbar {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  ::-webkit-scrollbar-track {
+    background-color: var(--color-black);
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-white);
+    border: 0.3rem solid var(--color-black);
+  }
+  body {
+    font-family:
+      var(--font-mobo), "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo,
+      sans-serif;
+    font-size: var(--font-size-p);
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1.6;
+    word-break: normal;
+    background-color: var(--color-white);
+  }
+  main {
+    min-height: 100vh;
+  }
+  main:not(.index-main) {
+    /* 狭い画面で中身が画面端に貼り付かないように */
+    padding-inline: 2rem;
+    margin-top: 12rem;
+    margin-bottom: 5.5rem;
+  }
+  section {
+    margin: 1.4rem 0;
+    a {
+      color: var(--color-a);
+      text-decoration: underline;
+    }
+  }
+  main > section {
+    width: min(100%, var(--width-works));
+    margin-inline: auto;
+  }
+  article {
+    width: min(100%, var(--width-article));
+    margin-inline: auto;
+  }
+  h1 {
+    font-weight: bold;
+    font-size: var(--font-size-h1);
+    width: min(100%, var(--width-works));
+    padding: 1.4rem 0;
+    margin: 1.4rem 0;
+    position: relative;
+    line-height: normal;
+  }
+  h1::before {
+    display: block;
+    content: "";
+    background-image: var(--h1Bottom);
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 0.6rem;
+  }
+  h2 {
+    font-size: var(--font-size-h2);
+    font-weight: bold;
+    line-height: normal;
+    margin: 1.4rem 0;
+  }
+  h2::before {
+    content: var(--h2Before);
+    display: inline-block;
+    width: 1.6rem;
+    margin-right: 0.3rem;
+  }
+  .card-grid {
+    --gap: 2rem;
+    --max-cols: 3;
+    --min-col: 28rem;
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        max(
+          var(--min-col),
+          (100% - (var(--max-cols) - 1) * var(--gap)) / var(--max-cols)
+        ),
+        1fr
+      )
+    );
+  }
+  .card-grid-3col {
+    --max-cols: 3;
+    --min-col: 28rem;
+  }
+  .card-grid-5col {
+    --max-cols: 5;
+    --min-col: 20rem;
+  }
+  .card-grid:has(> .link-card) {
+    grid-auto-rows: min-content auto;
+    row-gap: 0;
+  }
+
+  .image-card {
+    position: relative;
+    overflow: hidden;
+    color: var(--color-white);
+    text-align: left;
+  }
+  .image-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+  .image-card-caption {
+    padding: 0.8rem 3.2rem 0.8rem 1rem;
+    background-color: var(--color-overlay);
+    p {
+      font-size: var(--font-size-sm);
+    }
+    .image-card-title {
+      font-size: var(--font-size-p);
+      font-weight: bold;
+    }
+  }
+  .image-card-arrow {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.8rem;
+    width: 1.6rem;
+    height: auto;
+    transition: transform 0.3s;
+  }
+  .image-card:is(:hover, :focus-visible) {
+    .image-card-image {
+      transform: scale(1.1);
+    }
+    .image-card-arrow {
+      transform: translate(0.3rem, -0.3rem);
+    }
+  }
+  .no-image {
+    background-color: var(--color-gray-light);
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+  .data-table {
+    width: 100%;
+    min-width: 64rem;
+    border-collapse: collapse;
+    border-top: 1px solid var(--color-gray-dark);
+    border-bottom: 1px solid var(--color-gray-dark);
+    font-size: var(--font-size-sm);
+    text-align: left;
+    th,
+    td {
+      padding: 0.8rem 1rem;
+      vertical-align: middle;
+    }
+    thead th {
+      border-bottom: 1px solid var(--color-gray-light);
+      font-weight: bold;
+    }
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .outline-box {
+    border: 1px solid var(--color-gray-light);
+    border-radius: 0.2rem;
+    transition: background-color 0.2s;
+  }
+  .text-meta {
+    color: var(--color-gray-dark);
+    font-size: var(--font-size-sm);
+  }
+  .icon-stroke {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

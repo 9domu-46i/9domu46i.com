@@ -37,7 +37,7 @@ const { Content } = await render(post);
     <ArticleTitle text={title} />
     {
       tags.length > 0 && (
-        <ul class="post-tags">
+        <ul class="post-tags tag-row">
           {tags.map((tag) => (
             <li>
               <Tag name={tag} />
@@ -46,7 +46,7 @@ const { Content } = await render(post);
         </ul>
       )
     }
-    <p class="post-date">
+    <p class="post-date text-meta">
       <time datetime={date.toISOString()}>{formatDate(date)}</time>
       {
         updated && (
@@ -67,17 +67,10 @@ const { Content } = await render(post);
 
 <style>
   .post-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0.4rem 0 0;
-    padding: 0;
-    list-style: none;
+    margin-top: 0.4rem;
   }
   .post-date {
-    margin: 0.2rem 0 0;
-    color: var(--color-gray-dark);
-    font-size: var(--font-size-sm);
+    margin-top: 0.2rem;
   }
 
   .post-body {
@@ -157,7 +150,7 @@ const { Content } = await render(post);
   }
   .post-body :global(.remark-link-card-plus__card:hover),
   .post-body :global(.remark-link-card-plus__card:focus-visible) {
-    background-color: rgb(12 12 12 / 10%);
+    background-color: var(--color-hover);
   }
   .post-body :global(.remark-link-card-plus__thumbnail) {
     flex: 0 0 min(25.6rem, 40%);

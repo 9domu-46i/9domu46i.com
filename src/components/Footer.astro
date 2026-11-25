@@ -1,16 +1,14 @@
 ---
 import logo from "../img/logo.svg";
+import { SITE_NAME, SNS_LINKS } from "../config/site";
 ---
 
 <footer>
   <div class="footer-content">
-    <img src={logo.src} />
-    <p class="footer-site-name">空読無白眼資料館</p>
+    <img src={logo.src} alt="ロゴ" />
+    <p class="footer-site-name">{SITE_NAME}</p>
     <div class="sns-container">
-      <a href="https://x.com/9domu_46i">X</a>
-      <a href="https://www.youtube.com/@9domu_46i">YouTube</a>
-      <a href="https://gantaigakkai.bandcamp.com/">Bandcamp</a>
-      <a href="https://www.instagram.com/9domu46i/">Instagram</a>
+      {SNS_LINKS.map(({ name, url }) => <a href={url}>{name}</a>)}
     </div>
   </div>
   <p class="footer-copyright" translate="no">© 2026 空読無 白眼</p>

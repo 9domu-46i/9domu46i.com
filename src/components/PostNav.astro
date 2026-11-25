@@ -14,19 +14,23 @@ const { previous, next } = Astro.props;
     <nav class="post-nav" aria-label="前後の記事">
       {previous ? (
         <a
-          class="post-nav-link post-nav-previous"
+          class="post-nav-link post-nav-previous outline-box"
           href={postUrl(previous)}
           rel="prev"
         >
-          <span class="post-nav-label">Previous</span>
+          <span class="post-nav-label text-meta">Previous</span>
           <span class="post-nav-title">{previous.data.title}</span>
         </a>
       ) : (
         <span />
       )}
       {next ? (
-        <a class="post-nav-link post-nav-next" href={postUrl(next)} rel="next">
-          <span class="post-nav-label">Next</span>
+        <a
+          class="post-nav-link post-nav-next outline-box"
+          href={postUrl(next)}
+          rel="next"
+        >
+          <span class="post-nav-label text-meta">Next</span>
           <span class="post-nav-title">{next.data.title}</span>
         </a>
       ) : (
@@ -56,11 +60,8 @@ const { previous, next } = Astro.props;
     flex-direction: column;
     gap: 0.2rem;
     padding: 0.8rem 1rem;
-    border: 1px solid var(--color-gray-light);
-    border-radius: 0.2rem;
     color: var(--color-black);
     text-decoration: none;
-    transition: background-color 0.2s;
   }
   .post-nav-next {
     text-align: right;
@@ -69,8 +70,6 @@ const { previous, next } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    color: var(--color-gray-dark);
-    font-size: var(--font-size-sm);
     line-height: normal;
   }
   .post-nav-next .post-nav-label {
@@ -98,7 +97,7 @@ const { previous, next } = Astro.props;
   }
   @media (any-hover: hover) {
     .post-nav-link:hover {
-      background-color: rgb(12 12 12 / 4%);
+      background-color: var(--color-hover);
     }
   }
   @media (width < 576px) {

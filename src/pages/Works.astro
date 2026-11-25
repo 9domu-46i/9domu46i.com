@@ -1,22 +1,13 @@
 ---
 import CommonLayout from "../layouts/CommonLayout.astro";
 import ArticleTitle from "../components/ArticleTitle.astro";
-import LinkCard, { type LinkCardItem } from "../components/LinkCard.astro";
-import config from "../config/config.yml";
+import LinkCard from "../components/LinkCard.astro";
+import { config } from "../lib/config";
 
 const siteTitle = "Works";
-const graphics = (config as { graphic: LinkCardItem[] }).graphic.toReversed();
-const movies = (config as { movie: LinkCardItem[] }).movie.toReversed();
-
-interface Music {
-  label: string;
-  album: string;
-  track: string;
-  title: string;
-  artist: string;
-  url?: string;
-}
-const musics = (config as { music: Music[] }).music.toReversed();
+const graphics = config.graphic.toReversed();
+const movies = config.movie.toReversed();
+const musics = config.music.toReversed();
 ---
 
 <CommonLayout siteType="website" page={siteTitle}>
@@ -36,8 +27,8 @@ const musics = (config as { music: Music[] }).music.toReversed();
     </section>
     <section id="music">
       <h1>Music</h1>
-      <div class="music-scroll">
-        <table class="music-table">
+      <div class="table-scroll">
+        <table class="data-table">
           <thead>
             <tr>
               <th scope="col">Label</th>
@@ -73,28 +64,3 @@ const musics = (config as { music: Music[] }).music.toReversed();
     </section>
   </main>
 </CommonLayout>
-
-<style>
-  /* ---------- Music ---------- */
-  .music-scroll {
-    overflow-x: auto;
-  }
-  .music-table {
-    width: 100%;
-    min-width: 64rem;
-    border-collapse: collapse;
-    border-top: 1px solid var(--color-gray-dark);
-    border-bottom: 1px solid var(--color-gray-dark);
-    font-size: var(--font-size-sm);
-    text-align: left;
-  }
-  .music-table th,
-  .music-table td {
-    padding: 0.8rem 1rem;
-    vertical-align: middle;
-  }
-  .music-table thead th {
-    border-bottom: 1px solid var(--color-gray-light);
-    font-weight: bold;
-  }
-</style>

@@ -2,6 +2,9 @@
 import { getImage } from "astro:assets";
 import CommonLayout from "../layouts/CommonLayout.astro";
 import fvMetadata from "../img/fv.png";
+import { PAGES, SNS_LINKS } from "../config/site";
+
+const navPages = PAGES.filter(({ name }) => name !== "Index");
 const fvImg = await getImage({ src: fvMetadata, format: "webp" });
 ---
 
@@ -13,19 +16,25 @@ const fvImg = await getImage({ src: fvMetadata, format: "webp" });
         <div class="index-nav-ul-item">
           <p class="index-nav-ul-title">Pages</p>
           <ul>
-            <li><a href="/About">About</a></li>
-            <li><a href="/Products">Products</a></li>
-            <li><a href="/Works">Works</a></li>
-            <li><a href="/Blog">Blog</a></li>
+            {
+              navPages.map(({ name, href }) => (
+                <li>
+                  <a href={href}>{name}</a>
+                </li>
+              ))
+            }
           </ul>
         </div>
         <div class="index-nav-ul-item">
           <p class="index-nav-ul-title">SNS Links</p>
           <ul>
-            <li><a href="https://x.com/9domu_46i">X</a></li>
-            <li><a href="https://www.youtube.com/@9domu_46i">YouTube</a></li>
-            <li><a href="https://gantaigakkai.bandcamp.com/">Bandcamp</a></li>
-            <li><a href="https://www.instagram.com/9domu46i/">Instagram</a></li>
+            {
+              SNS_LINKS.map(({ name, url }) => (
+                <li>
+                  <a href={url}>{name}</a>
+                </li>
+              ))
+            }
           </ul>
         </div>
       </div>
@@ -72,8 +81,6 @@ const fvImg = await getImage({ src: fvMetadata, format: "webp" });
     @media (width < 576px) {
       .index-nav-ul-container {
         grid-template-columns: 1fr;
-      }
-      .index-nav-ul-container {
         font-size: var(--font-size-h2);
       }
     }
