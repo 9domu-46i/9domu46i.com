@@ -145,38 +145,53 @@ const { currentPage } = Astro.props;
 </style>
 
 <script>
-  const header = document.querySelector<HTMLElement>(".site-header");
-  const button = header?.querySelector<HTMLButtonElement>(
-    ".header-menu-button",
-  );
-  const nav = header?.querySelector<HTMLElement>("nav");
+  // ClientRouter ではこのスクリプトは最初の1回しか実行されず、ページ遷移のたびに
+  // ヘッダー要素が新しいものに置き換わる。そのため要素に直接リスナーを付けず、
+  // document に1回だけ登録して、その都度いまのヘッダーを取得する（イベント委譲）。
+  const getMenu = () => {
+    const header = document.querySelector<HTMLElement>(".site-header");
+    const button = header?.querySelector<HTMLButtonElement>(
+      ".header-menu-button",
+    );
+    const nav = header?.querySelector<HTMLElement>("nav");
+    return header && button && nav ? { header, button, nav } : null;
+  };
 
-  if (header && button && nav) {
-    const setOpen = (open: boolean) => {
-      button.setAttribute("aria-expanded", String(open));
-      button.setAttribute("aria-label", open ? "メニューを閉じる" : "メニュー");
-    };
-    const isOpen = () => button.getAttribute("aria-expanded") === "true";
+  const setOpen = (button: HTMLButtonElement, open: boolean) => {
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? "メニューを閉じる" : "メニュー");
+  };
+  const isOpen = (button: HTMLButtonElement) =>
+    button.getAttribute("aria-expanded") === "true";
 
-    button.addEventListener("click", () => setOpen(!isOpen()));
+  document.addEventListener("click", (event) => {
+    const menu = getMenu();
+    if (!menu || !(event.target instanceof Element)) return;
+    const { header, button, nav } = menu;
+    const target = event.target;
 
-    nav.addEventListener("click", (event) => {
-      if ((event.target as Element).closest("a")) setOpen(false);
-    });
+    if (button.contains(target)) {
+      setOpen(button, !isOpen(button));
+      return;
+    }
+    if (!isOpen(button)) return;
 
-    document.addEventListener("click", (event) => {
-      if (isOpen() && !header.contains(event.target as Node)) setOpen(false);
-    });
+    // メニュー内のリンクを押したとき・ヘッダーの外を押したときは閉じる
+    if (!header.contains(target) || (nav.contains(target) && target.closest("a"))) {
+      setOpen(button, false);
+    }
+  });
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && isOpen()) {
-        setOpen(false);
-        button.focus();
-      }
-    });
+  document.addEventListener("keydown", (event) => {
+    const menu = getMenu();
+    if (menu && event.key === "Escape" && isOpen(menu.button)) {
+      setOpen(menu.button, false);
+      menu.button.focus();
+    }
+  });
 
-    matchMedia("(width > 950px)").addEventListener("change", (event) => {
-      if (event.matches) setOpen(false);
-    });
-  }
+  matchMedia("(width > 950px)").addEventListener("change", (event) => {
+    const menu = getMenu();
+    if (menu && event.matches) setOpen(menu.button, false);
+  });
 </script>

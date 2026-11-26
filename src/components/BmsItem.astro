@@ -174,33 +174,44 @@ const hasSubArtist = (bms.subArtist?.length ?? 0) > 0;
     html.style.paddingRight = "";
   };
 
-  document
-    .querySelectorAll<HTMLDialogElement>(".bms-dialog")
-    .forEach((dialog) => {
-      // ×ボタン・Escキーどちらで閉じても close イベントが飛ぶ
-      dialog.addEventListener("close", unlockScroll);
-    });
+  // ClientRouter ではこのスクリプトは最初の1回しか実行されず、ページ遷移のたびに
+  // 要素が置き換わるため、document に1回だけ登録するイベント委譲で扱う。
 
-  document
-    .querySelectorAll<HTMLButtonElement>("[data-dialog-open]")
-    .forEach((button) => {
-      button.addEventListener("click", () => {
-        const dialog = document.getElementById(
-          button.dataset.dialogOpen ?? "",
-        ) as HTMLDialogElement | null;
-        if (!dialog) return;
-        lockScroll();
-        dialog.showModal();
-      });
-    });
+  // ×ボタン・Escキーどちらで閉じても close イベントが飛ぶ。
+  // close はバブリングしないのでキャプチャフェーズで拾う。
+  document.addEventListener(
+    "close",
+    (event) => {
+      if (
+        event.target instanceof HTMLDialogElement &&
+        event.target.classList.contains("bms-dialog")
+      ) {
+        unlockScroll();
+      }
+    },
+    true,
+  );
 
-  document
-    .querySelectorAll<HTMLButtonElement>("[data-dialog-close]")
-    .forEach((button) => {
-      button.addEventListener("click", () => {
-        button.closest("dialog")?.close();
-      });
-    });
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const openButton = event.target.closest<HTMLElement>("[data-dialog-open]");
+    if (openButton) {
+      const dialog = document.getElementById(
+        openButton.dataset.dialogOpen ?? "",
+      ) as HTMLDialogElement | null;
+      if (!dialog) return;
+      lockScroll();
+      dialog.showModal();
+      return;
+    }
+
+    event.target.closest("[data-dialog-close]")?.closest("dialog")?.close();
+  });
+
+  // ダイアログを開いたままブラウザの戻る/進むで遷移すると close が飛ばずに
+  // <html> のスクロールロックが残るため、ページ入れ替え前に必ず解除する。
+  document.addEventListener("astro:before-swap", unlockScroll);
 </script>
 
 <style>

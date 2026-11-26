@@ -3,6 +3,7 @@ import "kiso.css";
 import { Font, getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { SEO } from "astro-seo";
+import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import summary from "../img/fv.png";
@@ -64,6 +65,7 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
       }}
     />
     <Font cssVariable="--font-mobo" />
+    <ClientRouter />
   </head>
   <body>
     {isIndex ? "" : <Header currentPage={page} />}
@@ -304,9 +306,6 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
     stroke-linejoin: round;
   }
 
-  @view-transition {
-    navigation: auto;
-  }
   .site-header {
     view-transition-name: site-header;
   }
