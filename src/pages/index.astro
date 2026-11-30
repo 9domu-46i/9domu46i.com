@@ -2,7 +2,7 @@
 import { getImage } from "astro:assets";
 import CommonLayout from "../layouts/CommonLayout.astro";
 import fvMetadata from "../img/fv.png";
-import { PAGES, SNS_LINKS } from "../config/site";
+import { PAGES, LINKS as LINKS } from "../config/site";
 
 const navPages = PAGES.filter(({ name }) => name !== "Index");
 const fvImg = await getImage({ src: fvMetadata, format: "webp" });
@@ -26,10 +26,10 @@ const fvImg = await getImage({ src: fvMetadata, format: "webp" });
           </ul>
         </div>
         <div class="index-nav-ul-item">
-          <p class="index-nav-ul-title">SNS Links</p>
+          <p class="index-nav-ul-title">Links</p>
           <ul>
             {
-              SNS_LINKS.map(({ name, url }) => (
+              LINKS.map(({ name, url }) => (
                 <li>
                   <a href={url}>{name}</a>
                 </li>

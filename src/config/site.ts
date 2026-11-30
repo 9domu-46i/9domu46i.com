@@ -10,9 +10,9 @@ export const PAGES = [
   { name: "Blog", href: "/Blog" },
 ] as const;
 
-export const SNS_LINKS = [
+export const LINKS = [
   { name: "X", url: "https://x.com/9domu_46i" },
   { name: "YouTube", url: "https://www.youtube.com/@9domu_46i" },
   { name: "Bandcamp", url: "https://gantaigakkai.bandcamp.com/" },
-  { name: "Instagram", url: "https://www.instagram.com/9domu46i/" },
+  { name: "Discord", url: "https://discord.gg/8W4PuuM" },
 ] as const;

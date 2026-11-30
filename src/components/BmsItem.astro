@@ -244,6 +244,31 @@ const hasSubArtist = (bms.subArtist?.length ?? 0) > 0;
   .bms-dialog::backdrop {
     background-color: rgb(0 0 0 / 70%);
   }
+
+  .bms-dialog,
+  .bms-dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.2s ease-out,
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete;
+  }
+  .bms-dialog[open],
+  .bms-dialog[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .bms-dialog[open],
+    .bms-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bms-dialog,
+    .bms-dialog::backdrop {
+      transition: none;
+    }
+  }
   .bms-dialog-body {
     height: 100%;
     padding: 4rem;

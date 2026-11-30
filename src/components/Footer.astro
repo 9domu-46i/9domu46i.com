@@ -1,6 +1,6 @@
 ---
 import logo from "../img/logo.svg";
-import { SITE_NAME, SNS_LINKS } from "../config/site";
+import { SITE_NAME, LINKS } from "../config/site";
 ---
 
 <footer>
@@ -8,7 +8,7 @@ import { SITE_NAME, SNS_LINKS } from "../config/site";
     <img src={logo.src} alt="ロゴ" />
     <p class="footer-site-name">{SITE_NAME}</p>
     <div class="sns-container">
-      {SNS_LINKS.map(({ name, url }) => <a href={url}>{name}</a>)}
+      {LINKS.map(({ name, url }) => <a href={url}>{name}</a>)}
     </div>
   </div>
   <p class="footer-copyright" translate="no">© 2026 空読無 白眼</p>

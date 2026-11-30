@@ -51,18 +51,7 @@ const siteTitle = "About";
         <div class="about-character">
           <Image class="img-eye-dog" src={eyeDog} alt="おめめいぬの画像" />
           <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque
-            ipsam veritatis consequuntur voluptates beatae eum quibusdam fugit
-            laboriosam, eveniet explicabo eaque vero odio a enim facilis fuga
-            iusto officia amet vel iste autem culpa quo! Neque nam quos,
-            corporis saepe sint harum inventore suscipit ad dicta qui voluptates
-            repellat sunt ducimus autem dolorem modi nobis odio cumque magni
-            nulla nihil similique nostrum? Soluta iusto tempore ex, perspiciatis
-            necessitatibus officia asperiores qui rerum sint tenetur assumenda
-            quasi maxime reiciendis, debitis voluptate minima numquam dolor quae
-            velit officiis! Quo iusto molestias suscipit cum velit soluta nobis,
-            recusandae, dolorum dicta eligendi autem similique excepturi! Optio
-            esse maiores sint eveniet dolores id omnis, eos dicta voluptate!
+            人間の目のような外見が特徴の、動物の頭部に寄生する寄生虫の仲間。画像は一体の動物に見えるが、実際は柴犬の頭部に寄生している様子を写している。犬に寄生する例が多いことから「おめめいぬ」と呼ばれている。しかし犬に限らず、脊椎動物・無脊椎動物を問わずさまざまな動物への寄生が各地で報告されている。これらの宿主は、いずれも眼球を持つことが判明している。これを共通点としている理由は未だに解明されていない。この生物に寄生された動物は、寿命が1/4にまで縮むほど栄養を過剰に吸い取られるうえに、身体の運動、思考を完全に乗っ取られる。栄養を限界まで吸い尽くされた宿主は用済みと言わんばかりにすぐに捨てられ、寄生虫は新たな宿主へと移っていく。宿主にはもちろん人類も含まれており、現代の流行病として猛威を振るっている。
           </p>
         </div>
       </section>
@@ -75,18 +64,7 @@ const siteTitle = "About";
             alt="口人間の画像"
           />
           <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque
-            ipsam veritatis consequuntur voluptates beatae eum quibusdam fugit
-            laboriosam, eveniet explicabo eaque vero odio a enim facilis fuga
-            iusto officia amet vel iste autem culpa quo! Neque nam quos,
-            corporis saepe sint harum inventore suscipit ad dicta qui voluptates
-            repellat sunt ducimus autem dolorem modi nobis odio cumque magni
-            nulla nihil similique nostrum? Soluta iusto tempore ex, perspiciatis
-            necessitatibus officia asperiores qui rerum sint tenetur assumenda
-            quasi maxime reiciendis, debitis voluptate minima numquam dolor quae
-            velit officiis! Quo iusto molestias suscipit cum velit soluta nobis,
-            recusandae, dolorum dicta eligendi autem similique excepturi! Optio
-            esse maiores sint eveniet dolores id omnis, eos dicta voluptate!
+            おめめいぬに対抗できる特異な突然変異を持つ新人類が爆誕した。その名も「口人間」。おめめいぬが動物に寄生する条件である「眼球が存在すること」を逆手に取り、彼らは視覚機能を退化させ、代わりに口を異常に肥大化させる進化を選んだ。こうなると、おめめいぬは手も足も出ない。口人間はさらに、そんなおめめいぬのうち、すでに別の動物に寄生している個体を逆に使役することで、失った視覚を補うことに成功した。これにより、彼らは寄生されることなく、次第に数を増やしていった。これぞ且つての人類の発展。おめめいぬの家畜化。世はまさに口人間時代。口人間が自然界の頂点に君臨するのだ。
           </p>
         </div>
       </section>
@@ -97,6 +75,7 @@ const siteTitle = "About";
       display: flex;
       gap: 2rem;
       img {
+        align-self: flex-start;
         flex-shrink: 0;
         max-width: 100%;
         height: auto;
@@ -141,7 +120,7 @@ const siteTitle = "About";
         width: min(100%, 53.5rem);
       }
       .img-kuchi-ningen {
-        width: min(100%, 55rem);
+        width: min(100%, 53.5rem);
       }
     }
     @media (width < 576px) {

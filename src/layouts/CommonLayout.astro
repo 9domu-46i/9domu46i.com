@@ -122,6 +122,10 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
     word-break: normal;
     background-color: var(--color-white);
   }
+  ::selection {
+    color: var(--color-white);
+    background-color: var(--color-black);
+  }
   a:not(
       .link-card,
       .lyt-playbtn,
@@ -190,7 +194,7 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
     margin-right: 0.3rem;
   }
   .card-grid {
-    --gap: 2rem;
+    --gap: 1.4rem;
     --max-cols: 3;
     --min-col: 28rem;
     display: grid;
