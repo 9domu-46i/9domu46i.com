@@ -15,4 +15,5 @@ export const LINKS = [
   { name: "YouTube", url: "https://www.youtube.com/@9domu_46i" },
   { name: "Bandcamp", url: "https://gantaigakkai.bandcamp.com/" },
   { name: "Discord", url: "https://discord.gg/8W4PuuM" },
+  { name: "RSS", url: "/rss.xml" },
 ] as const;

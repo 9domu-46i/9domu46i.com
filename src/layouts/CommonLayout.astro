@@ -24,7 +24,7 @@ const {
   siteType,
   page,
   title,
-  description = "公式サイトです。",
+  description = "空読無 白眼のポートフォリオサイトです。",
   image,
 } = Astro.props;
 const isIndex = page === "Index";
@@ -63,6 +63,12 @@ const h2Before = await getImage({ src: h2BeforeMetadata, format: "svg" });
       extend={{
         link: [{ rel: "icon", href: "/favicon.svg" }],
       }}
+    />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="空読無白眼資料館"
+      href="/rss.xml"
     />
     <Font cssVariable="--font-mobo" />
     <ClientRouter />
