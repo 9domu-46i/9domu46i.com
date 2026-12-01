@@ -19,6 +19,7 @@
     "astro-seo": "^1.1.0",
     "kiso.css": "^1.2.4",
     "remark-breaks": "^4.0.0",
+    "remark-cjk-friendly": "^2.3.4",
     "remark-github-alerts": "^0.1.1",
     "remark-link-card-plus": "^0.7.4",
     "satori": "^0.63.2",
